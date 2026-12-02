@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MambaCount Project Page</title>
+<meta name="description" content="MambaCount (AAAI 2027): beyond fast detection in text-guided open-vocabulary object counting, with the S4D block and Multi-Granularity Prototypes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MambaCount">
+<meta property="og:description" content="Beyond Fast Detection in Text-Guided Open-Vocabulary Object Counting. AAAI 2027.">
+<meta name="citation_title" content="MambaCount: Beyond Fast Detection in Text-Guided Open-Vocabulary Object Counting">
+<meta name="citation_author" content="Ma, Hao-Yuan">
+<meta name="citation_author" content="Qiang, Minjie">
+<meta name="citation_author" content="Zhang, Li">
+<meta name="citation_author" content="Gao, Jie">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout: dark screening card with title and cost comparison, then a light editorial body:
+   a 700px reading column with margin notes and wide figures. Instrument Serif display, Geist text, Geist Mono labels. */
+body{margin:0;background:#ffffff;color:#12143c;font:400 17px/1.7 Geist,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,figure,ol,ul,pre{margin:0}
+a{color:#4b1d8f;text-underline-offset:3px}a:hover{color:#6b2db3}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #6b2db3;outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid #e5e0f0;color:#3b3961}
+th:first-child,td:first-child{text-align:left}
+thead th{font:500 11.5px/1.3 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#68658c}
+td small{margin-left:8px;font:400 12px "Geist Mono",ui-monospace,monospace;color:#68658c}
+td b{font-weight:650;color:#12143c}
+sup,sub{font-size:.62em;line-height:0}
+:root{color-scheme:light}
+[hidden]{display:none!important}
+.tab{background:transparent;color:#68658c}
+.tab:hover{color:#12143c}
+.tab[aria-pressed="true"]{background:#ffffff;color:#12143c;box-shadow:0 0 0 1px #e5e0f0,0 1px 2px rgba(0,0,0,.06)}
+nav a:hover{color:#12143c!important}
+@media (max-width:760px){th,td{padding:10px 9px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes grow{from{transform:scaleX(.3);opacity:.5}to{transform:scaleX(1);opacity:1}}
+@keyframes dash{to{stroke-dashoffset:-12}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(183, 156, 240,0)}50%{box-shadow:0 0 26px 0 rgba(183, 156, 240,.38)}}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) .15s both}
+.pl-chip{white-space:nowrap;position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 9px;overflow:hidden;border-radius:999px;border:1px solid rgba(180,200,230,.14);background:transparent;color:#bcc6d4;font:500 14px/1 Geist,system-ui,sans-serif}
+.pl-chip:hover{border-color:rgba(255,255,255,.34)}
+.pl-chip b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1c1648;color:#eef2f8;font:italic 400 18px/1 "Instrument Serif",Georgia,serif}
+.pl-chip i{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:#b79cf0}
+.pl-chip[aria-current="true"]{color:#eef2f8;border-color:rgba(255,255,255,.34)}
+.pl-chip[aria-current="true"] b{background:#b79cf0;color:#110c30}
+.pl .card,.pl .glyph,.pl .wire{transition:opacity .5s ease,border-color .5s ease,box-shadow .5s ease,filter .5s ease}
+.pl .is-off{opacity:.3}
+.pl .card.is-on{border-color:#b79cf0!important;box-shadow:0 0 24px rgba(183, 156, 240,.3)}
+.pl .glyph.is-on{filter:drop-shadow(0 0 7px rgba(183, 156, 240,.8));animation:bob 1.5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+.pl .wire{fill:none;stroke:#8792a3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#pl-ah)}
+.pl .wire.is-on{stroke:#b79cf0;stroke-dasharray:6 6;animation:dash .9s linear infinite;marker-end:url(#pl-ah-on)}
+.pl:not(.live) .pl-head,.pl:not(.live) .shots{display:none}
+.pl-panel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:20px 40px;align-items:center;padding-top:22px}
+@media (max-width:820px){.pl-panel{grid-template-columns:minmax(0,1fr)}}
+.tour{background:#ffffff;border-radius:14px;overflow:hidden}
+.tour > img{display:block;width:100%;height:auto}
+.live .tour{position:relative;aspect-ratio:16/10}
+.live .tour[data-wide]{aspect-ratio:2/1}
+.live .tour > img{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.5,0,.15,1);will-change:transform}
+.wipe{display:none}
+.live .wipe{position:absolute;inset:0;display:grid;place-items:center;background:#110c30;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.live .wipe.on{opacity:1;visibility:visible}
+.wipe-box{position:relative;height:100%;max-width:100%;aspect-ratio:502/340}
+.wipe-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wipe-line{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:#b79cf0;box-shadow:0 0 12px rgba(183, 156, 240,.9)}
+.wipe-tag{position:absolute;bottom:10px;padding:5px 9px;border-radius:6px;background:rgba(12, 8, 34,.72);font:500 11.5px/1 "Geist Mono",ui-monospace,monospace;white-space:nowrap}
+.shots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.shot{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid rgba(180,200,230,.2);background:transparent;color:#bcc6d4;font:500 12px/1 "Geist Mono",ui-monospace,monospace;white-space:nowrap}
+.shot:hover{border-color:rgba(255,255,255,.4)}
+.shot[aria-pressed="true"]{background:#eef2f8;border-color:#eef2f8;color:#110c30}
+.cmp{position:relative;border-radius:18px;overflow:hidden;background:#110c30;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .cmp-top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.viz{margin-top:36px}
+.viz-row{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px 56px;align-items:start;padding:36px 0;border-top:1px solid #e5e0f0}
+@media (max-width:860px){.viz-row{grid-template-columns:minmax(0,1fr)}}
+.viz-pair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}
+@media (max-width:560px){.viz-pair{grid-template-columns:minmax(0,1fr)!important}}
+.viz-card{border:1px solid #e5e0f0;border-radius:14px;background:#ffffff;padding:6px}
+.viz-card img{display:block;width:100%;height:auto;border-radius:9px}
+.blend{position:relative;max-width:520px;border-radius:18px;overflow:hidden;background:#110c30;--o:.6}
+.blend img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.blend .blend-top{opacity:var(--o)}
+.blend-ctl{display:flex;align-items:center;gap:14px;margin-top:6px;font:500 12px/1 "Geist Mono",ui-monospace,monospace;color:#68658c}
+.blend-ctl input{flex:0 1 300px;height:44px;margin:0;accent-color:#6b2db3}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#ffffff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp-knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#ffffff;color:#12143c;box-shadow:0 2px 10px rgba(0,0,0,.35);display:grid;place-items:center;pointer-events:none}
+.cmp input:focus-visible + .cmp-knob{outline:2px solid #6b2db3;outline-offset:3px}
+.cmp-tag{position:absolute;bottom:12px;padding:5px 9px;border-radius:6px;background:rgba(12, 8, 34,.72);color:#eef2f8;font:500 11.5px/1 "Geist Mono",ui-monospace,monospace;pointer-events:none}
+.plate{margin-top:36px;padding:clamp(10px,1.6vw,18px);border:1px solid #e5e0f0;border-radius:18px;background:#ffffff}
+.plate img{display:block;width:100%;height:auto;border-radius:8px}
+.fig1 .pt,.fig1 .dot,.fig1 .tile,.fig1 .halo,.fig1 .co,.fig1 .gbox,.fig1 .qm,.fig1 .ring{transform-box:fill-box;transform-origin:center}
+.fig1 .pn,.fig1 .sp,.fig1 .co{transition:opacity .5s ease}
+.fig1 .halo{opacity:0}
+.fig1 .ant{animation:f1ants 1s linear infinite}
+.fig1[data-step] .pn{opacity:.36}
+.fig1[data-step^="a"] .pn1,.fig1[data-step^="b"] .pn2,.fig1[data-step^="c"] .pn3{opacity:1}
+.fig1[data-step="a1"] .pt{animation:f1pop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*.12s)}
+.fig1[data-step="a1"] .halo.rt,.fig1[data-step="a2"] .halo.dc{animation:f1halo 1.2s ease-out infinite}
+.fig1[data-step="a1"] .co2,.fig1[data-step="a2"] .co1{opacity:.3}
+.fig1[data-step="a1"] .co1,.fig1[data-step="a2"] .co2{animation:f1nudge .6s ease .15s both}
+.fig1[data-step="b1"] .sp2,.fig1[data-step="b2"] .sp1{opacity:.3}
+.fig1[data-step="b1"] .sp1 .dot,.fig1[data-step="b2"] .sp2 .dot{animation:f1slide 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--j)*.16s)}
+.fig1[data-step="b1"] .sp1 .val,.fig1[data-step="b2"] .sp2 .val{animation:f1fade .4s ease both;animation-delay:calc(var(--j)*.16s + .75s)}
+.fig1[data-step="b1"] .sp1 .ring,.fig1[data-step="b2"] .sp2 .ring{animation:f1ring 1.1s ease-in-out 1.3s infinite}
+.fig1[data-step="c1"] .gbox{animation:f1nudge .7s ease both}
+.fig1[data-step="c1"] .qm{animation:f1ring 1s ease-in-out infinite}
+.fig1[data-step="c1"] .tile{animation:f1tile 4.4s ease both;animation-delay:calc(var(--i)*.55s + .5s)}
+@keyframes f1pop{from{transform:scale(0);opacity:0}}
+@keyframes f1slide{from{transform:translateX(var(--from));opacity:.2}}
+@keyframes f1fade{from{opacity:0}}
+@keyframes f1halo{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.9);opacity:0}}
+@keyframes f1nudge{45%{transform:scale(1.06)}}
+@keyframes f1ring{50%{transform:scale(1.2)}}
+@keyframes f1tile{0%{transform:scale(1)}5%{transform:scale(1.16)}14%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes f1ants{to{stroke-dashoffset:-11}}
+.f1-head{display:none;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.plate.live .f1-head{display:flex}
+.f1-chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #e5e0f0;background:#ffffff;color:#68658c;font:500 13px/1 Geist,system-ui,sans-serif}
+.f1-chip:hover{border-color:#cfc8e2;color:#12143c}
+.f1-chip[aria-current="true"]{background:#f1eafa;border-color:#6b2db3;color:#4b1d8f}
+.f1-play{margin-left:auto}
+@media (prefers-reduced-motion:reduce){.fig1 .ant{animation:none}}
+.glow{animation:glow 2.6s ease-in-out infinite}
+#mc-dots circle{transition:opacity .25s ease}
+#mc-svg{transition:opacity .9s ease}
+.rf rect{transition:fill .4s ease}
+@media (prefers-reduced-motion:reduce){.bar,.pl .wire.is-on,.pl .glyph.is-on,.glow{animation:none}#mc-dots circle,.rf rect,.live .tour > img,.live .wipe{transition:none}}
+</style>
+</head>
+<body>
+<div id="top" style="background: #ffffff">
+
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .88); backdrop-filter: saturate(1.3) blur(14px); -webkit-backdrop-filter: saturate(1.3) blur(14px); border-bottom: 1px solid #e5e0f0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 16px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px">
+<a href="#top" style="display: flex; align-items: baseline; gap: 12px; color: #12143c; text-decoration: none">
+<span style="font: 400 29px/1 Instrument Serif, Georgia, serif; letter-spacing: -.01em">Mamba<i style="color: #6b2db3">Count</i></span>
+<span style="font: 500 13px/1 Geist, system-ui, sans-serif; color: #68658c">AAAI 2027</span>
+</a>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 2px; font: 500 14px/1 Geist, system-ui, sans-serif">
+<a href="#abstract" style="padding: 15px 12px; color: #68658c; text-decoration: none">Abstract</a>
+<a href="#motivation" style="padding: 15px 12px; color: #68658c; text-decoration: none">Motivation</a>
+<a href="#method" style="padding: 15px 12px; color: #68658c; text-decoration: none">Method</a>
+<a href="#results" style="padding: 15px 12px; color: #68658c; text-decoration: none">Results</a>
+<a href="#efficiency" style="padding: 15px 12px; color: #68658c; text-decoration: none">Efficiency</a>
+<a href="#ablations" style="padding: 15px 12px; color: #68658c; text-decoration: none">Ablations</a>
+<a href="#analysis" style="padding: 15px 12px; color: #68658c; text-decoration: none">Visualization</a>
+<a href="#cite" style="padding: 15px 12px; color: #68658c; text-decoration: none">Cite</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 0 16px">
+
+<section aria-labelledby="title" style="margin-top: 6px; padding: clamp(26px, 4.4vw, 64px) clamp(18px, 4.4vw, 64px) clamp(22px, 3.2vw, 44px); border-radius: 28px; background: #110c30; color: #eef2f8; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px 48px; align-items: center">
+<div style="min-width: 0">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #8792a3">AAAI 2027 · Text-guided open-vocabulary counting</p>
+<h1 id="title" style="margin-top: 20px; font: 400 clamp(3rem, 1.2rem + 5vw, 6.4rem)/.9 Instrument Serif, Georgia, serif; letter-spacing: -.024em; color: #eef2f8">Mamba<em style="font-style: italic; color: #b79cf0">Count</em></h1>
+<p style="margin-top: 26px; max-width: 36ch; font: 400 clamp(1.05rem, .98rem + .35vw, 1.25rem)/1.55 Geist, system-ui, sans-serif; color: #bcc6d4; text-wrap: pretty">Beyond Fast Detection in Text-Guided Open-Vocabulary Object Counting</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px">
+<a href="https://arxiv.org/abs/2606.17650" style="display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 20px; border-radius: 999px; background: #eef2f8; color: #110c30; font: 500 15px/1 Geist, system-ui, sans-serif; text-decoration: none; white-space: nowrap">Read paper (arXiv)<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a>
+<a href="https://arxiv.org/pdf/2606.17650" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .24); color: #eef2f8; font: 500 15px/1 Geist, system-ui, sans-serif; text-decoration: none; white-space: nowrap">PDF</a>
+<a href="https://jason-mar1.github.io/RT-Counter/" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .24); color: #eef2f8; font: 500 15px/1 Geist, system-ui, sans-serif; text-decoration: none; white-space: nowrap">RT-Counter project page</a>
+</div>
+</div>
+<figure style="min-width: 0">
+<div style="position: relative; height: clamp(260px, 26vw, 340px); border-radius: 20px; overflow: hidden; background: radial-gradient(56% 50% at 54% 50%, rgba(143, 111, 224, .26), transparent 72%)">
+<svg id="mc-svg" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic of a token grid. Three clusters of tokens with point predictions are routed to the local branch, and the surrounding tokens to the global branch." style="position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to right, transparent, #000 16%); mask-image: linear-gradient(to right, transparent, #000 16%)">
+<defs>
+<pattern id="mc-g" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="14" height="14" rx="3" fill="#b79cf0" fill-opacity=".2"/></pattern>
+<pattern id="mc-l" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="14" height="14" rx="3" fill="#f0994a" fill-opacity=".78"/></pattern>
+<clipPath id="mc-clip">
+<rect x="100" y="40" width="80" height="20"/><rect x="80" y="60" width="140" height="20"/><rect x="60" y="80" width="160" height="20"/><rect x="60" y="100" width="180" height="20"/><rect x="80" y="120" width="140" height="20"/><rect x="120" y="140" width="60" height="20"/>
+<rect x="360" y="120" width="80" height="20"/><rect x="320" y="140" width="160" height="20"/><rect x="300" y="160" width="200" height="20"/><rect x="300" y="180" width="220" height="20"/><rect x="320" y="200" width="200" height="20"/><rect x="320" y="220" width="180" height="20"/><rect x="360" y="240" width="120" height="20"/><rect x="400" y="260" width="40" height="20"/>
+<rect x="140" y="240" width="60" height="20"/><rect x="100" y="260" width="140" height="20"/><rect x="80" y="280" width="180" height="20"/><rect x="80" y="300" width="180" height="20"/><rect x="100" y="320" width="140" height="20"/><rect x="140" y="340" width="80" height="20"/>
+</clipPath>
+<clipPath id="mc-reveal"><rect id="mc-reveal-rect" x="0" y="0" width="560" height="400"/></clipPath>
+</defs>
+<rect width="560" height="400" fill="url(#mc-g)"/>
+<g id="mc-layer"><g clip-path="url(#mc-reveal)"><rect width="560" height="400" fill="#110c30" clip-path="url(#mc-clip)"/>
+<rect width="560" height="400" fill="url(#mc-l)" clip-path="url(#mc-clip)"/></g>
+<line id="mc-sweep" x1="0" y1="0" x2="0" y2="400" stroke="#f8c9a0" stroke-width="1.5" opacity="0"/>
+<g id="mc-dots" fill="#ffffff">
+<circle cx="110" cy="50" r="2.6"/><circle cx="150" cy="52" r="2.6"/><circle cx="92" cy="70" r="2.6"/><circle cx="128" cy="72" r="2.6"/><circle cx="168" cy="68" r="2.6"/><circle cx="196" cy="74" r="2.6"/><circle cx="72" cy="90" r="2.6"/><circle cx="110" cy="92" r="2.6"/><circle cx="148" cy="90" r="2.6"/><circle cx="188" cy="94" r="2.6"/><circle cx="70" cy="112" r="2.6"/><circle cx="108" cy="110" r="2.6"/><circle cx="150" cy="112" r="2.6"/><circle cx="190" cy="110" r="2.6"/><circle cx="214" cy="108" r="2.6"/><circle cx="92" cy="130" r="2.6"/><circle cx="130" cy="132" r="2.6"/><circle cx="170" cy="130" r="2.6"/><circle cx="196" cy="128" r="2.6"/><circle cx="132" cy="150" r="2.6"/><circle cx="160" cy="148" r="2.6"/>
+<circle cx="370" cy="132" r="2.6"/><circle cx="410" cy="130" r="2.6"/><circle cx="332" cy="150" r="2.6"/><circle cx="368" cy="152" r="2.6"/><circle cx="408" cy="150" r="2.6"/><circle cx="450" cy="154" r="2.6"/><circle cx="312" cy="170" r="2.6"/><circle cx="350" cy="172" r="2.6"/><circle cx="390" cy="170" r="2.6"/><circle cx="430" cy="172" r="2.6"/><circle cx="470" cy="170" r="2.6"/><circle cx="310" cy="190" r="2.6"/><circle cx="350" cy="192" r="2.6"/><circle cx="388" cy="190" r="2.6"/><circle cx="428" cy="192" r="2.6"/><circle cx="468" cy="190" r="2.6"/><circle cx="506" cy="188" r="2.6"/><circle cx="330" cy="210" r="2.6"/><circle cx="370" cy="212" r="2.6"/><circle cx="410" cy="210" r="2.6"/><circle cx="450" cy="212" r="2.6"/><circle cx="490" cy="210" r="2.6"/><circle cx="332" cy="230" r="2.6"/><circle cx="372" cy="232" r="2.6"/><circle cx="412" cy="230" r="2.6"/><circle cx="452" cy="232" r="2.6"/><circle cx="488" cy="228" r="2.6"/><circle cx="370" cy="250" r="2.6"/><circle cx="410" cy="252" r="2.6"/><circle cx="448" cy="250" r="2.6"/><circle cx="412" cy="270" r="2.6"/>
+<circle cx="152" cy="250" r="2.6"/><circle cx="178" cy="252" r="2.6"/><circle cx="110" cy="270" r="2.6"/><circle cx="150" cy="272" r="2.6"/><circle cx="190" cy="270" r="2.6"/><circle cx="226" cy="268" r="2.6"/><circle cx="90" cy="290" r="2.6"/><circle cx="130" cy="292" r="2.6"/><circle cx="170" cy="290" r="2.6"/><circle cx="210" cy="292" r="2.6"/><circle cx="250" cy="288" r="2.6"/><circle cx="92" cy="310" r="2.6"/><circle cx="130" cy="312" r="2.6"/><circle cx="172" cy="310" r="2.6"/><circle cx="212" cy="312" r="2.6"/><circle cx="248" cy="310" r="2.6"/><circle cx="112" cy="330" r="2.6"/><circle cx="150" cy="332" r="2.6"/><circle cx="190" cy="330" r="2.6"/><circle cx="226" cy="328" r="2.6"/><circle cx="152" cy="350" r="2.6"/><circle cx="190" cy="352" r="2.6"/>
+</g></g>
+</svg>
+<canvas id="mc-3d" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s ease; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%)"></canvas>
+<span style="position: absolute; right: 6%; top: 9%; padding: 5px 9px; border-radius: 6px; background: rgba(12, 8, 34, .72); color: #f8c9a0; font: 500 11.5px/1 Geist Mono, ui-monospace, monospace; white-space: nowrap">SSW · local 3×3 + 7×7</span>
+<span style="position: absolute; right: 6%; bottom: 9%; padding: 5px 9px; border-radius: 6px; background: rgba(12, 8, 34, .72); color: #b79cf0; font: 500 11.5px/1 Geist Mono, ui-monospace, monospace; white-space: nowrap">MN-SSD · global</span>
+<span style="position: absolute; left: 6%; bottom: 9%; padding: 5px 9px; border-radius: 6px; background: rgba(12, 8, 34, .72); color: #eef2f8; font: 500 11.5px/1 Geist Mono, ui-monospace, monospace; white-space: nowrap; font-variant-numeric: tabular-nums">Points counted · <b id="mc-n" style="font-weight: 600">74</b></span>
+</div>
+<figcaption style="margin-top: 10px; padding: 0 4px; font: 500 12px/1.4 Geist Mono, ui-monospace, monospace; color: #8792a3">Schematic · orange columns are tokens the STS gate sends to the local branch, and the count is the number of points</figcaption>
+</figure>
+</div>
+
+<div style="border-top: 1px solid rgba(180, 200, 230, .14); margin-top: clamp(24px, 3vw, 40px); padding-top: 20px">
+<ul aria-label="Authors" style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0; list-style: none; font: 500 15px/1.6 Geist, system-ui, sans-serif; color: #eef2f8">
+<li>Hao-Yuan Ma<sup style="color: #b79cf0; margin-left: 2px">1</sup></li>
+<li>Minjie Qiang<sup style="color: #b79cf0; margin-left: 2px">1</sup></li>
+<li>Li Zhang<sup style="color: #b79cf0; margin-left: 2px">1</sup></li>
+<li>Jie Gao<sup style="color: #b79cf0; margin-left: 2px">1</sup></li>
+</ul>
+<p style="margin-top: 10px; font: 400 12px/1.6 Geist, system-ui, sans-serif; color: #bcc6d4"><sup style="color: #b79cf0; margin-right: 2px">1</sup> School of Computer Science and Technology, Soochow University</p>
+<p style="margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 400 13.5px/1.5 Geist, system-ui, sans-serif; color: #bcc6d4"><span style="padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(183, 156, 240, .5); color: #b79cf0; font: 500 11px/1 Geist Mono, ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase">Built on RT-Counter</span><span>MambaCount improves on <a href="https://arxiv.org/abs/2606.17561" style="color: #eef2f8">RT-Counter</a>, our real-time text-guided open-vocabulary counter.</span></p>
+</div>
+
+<div style="margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(20px, 2.6vw, 28px); border-top: 1px solid rgba(180, 200, 230, .14)">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #8792a3">Whole-model cost · 384×384 input · batch size 1</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px clamp(20px, 3vw, 44px); margin-top: 18px">
+<div style="min-width: 0">
+<p style="font: 600 15px/1.3 Geist, system-ui, sans-serif; color: #eef2f8">CountTX</p>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 76px; align-items: center; gap: 9px 12px; margin-top: 12px; font: 500 12.5px/1.3 Geist Mono, ui-monospace, monospace; color: #bcc6d4">
+<span>Params</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 75.6%; height: 100%; border-radius: 4px; background: #8792a3"></span></span><span style="text-align: right">161.08 M</span>
+<span>FLOPs</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 44.3%; height: 100%; border-radius: 4px; background: #8792a3"></span></span><span style="text-align: right">43.88 G</span>
+<span>FPS</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 13.2%; height: 100%; border-radius: 4px; background: #8792a3"></span></span><span style="text-align: right">3.2</span>
+</div>
+</div>
+<div style="min-width: 0">
+<p style="font: 600 15px/1.3 Geist, system-ui, sans-serif; color: #eef2f8">CountGD</p>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 76px; align-items: center; gap: 9px 12px; margin-top: 12px; font: 500 12.5px/1.3 Geist Mono, ui-monospace, monospace; color: #bcc6d4">
+<span>Params</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 100%; height: 100%; border-radius: 4px; background: #8792a3"></span></span><span style="text-align: right">213.00 M</span>
+<span>FLOPs</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 100%; height: 100%; border-radius: 4px; background: #8792a3"></span></span><span style="text-align: right">98.96 G</span>
+<span>FPS</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 5.3%; height: 100%; border-radius: 4px; background: #8792a3"></span></span><span style="text-align: right">1.3</span>
+</div>
+</div>
+<div style="min-width: 0">
+<p style="font: 600 15px/1.3 Geist, system-ui, sans-serif; color: #b79cf0">MambaCount (ours)</p>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 76px; align-items: center; gap: 9px 12px; margin-top: 12px; font: 500 12.5px/1.3 Geist Mono, ui-monospace, monospace; color: #eef2f8">
+<span>Params</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 19.6%; height: 100%; border-radius: 4px; background: #b79cf0"></span></span><span style="text-align: right">41.77 M</span>
+<span>FLOPs</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 27.8%; height: 100%; border-radius: 4px; background: #b79cf0"></span></span><span style="text-align: right">27.50 G</span>
+<span>FPS</span><span style="display: block; height: 8px; border-radius: 4px; background: #1c1648"><span class="bar" style="display: block; width: 100%; height: 100%; border-radius: 4px; background: #b79cf0"></span></span><span style="text-align: right">24.3</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<p style="max-width: 92ch; margin-top: 14px; font: 400 14px/1.6 Geist, system-ui, sans-serif; color: #68658c">Each bar is scaled to the largest value in its row. For parameters and FLOPs a shorter bar is better, for FPS a longer one. The CountGD (AC) setting runs at 0.3 FPS.</p>
+
+<div role="list" aria-label="Key results" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 32px; margin-top: clamp(40px, 5vw, 64px)">
+<div role="listitem" style="padding-top: 24px; border-top: 1px solid #e5e0f0; min-width: 0"><p style="font: 400 clamp(2.7rem, 1.9rem + 2.4vw, 4.4rem)/1 Instrument Serif, Georgia, serif; letter-spacing: -.02em">12.23<small style="margin-left: 6px; font: 500 14px/1 Geist Mono, ui-monospace, monospace; letter-spacing: 0; color: #68658c">MAE</small></p><p style="margin-top: 14px; font: 600 14.5px/1.35 Geist, system-ui, sans-serif">FSC-147 test</p><p style="margin-top: 4px; margin-bottom: 20px; max-width: 30ch; font: 400 13.5px/1.5 Geist, system-ui, sans-serif; color: #68658c">Ahead of every density-based and point-based counter compared.</p></div>
+<div role="listitem" style="padding-top: 24px; border-top: 1px solid #e5e0f0; min-width: 0"><p style="font: 400 clamp(2.7rem, 1.9rem + 2.4vw, 4.4rem)/1 Instrument Serif, Georgia, serif; letter-spacing: -.02em">24.3<small style="margin-left: 6px; font: 500 14px/1 Geist Mono, ui-monospace, monospace; letter-spacing: 0; color: #68658c">FPS</small></p><p style="margin-top: 14px; font: 600 14.5px/1.35 Geist, system-ui, sans-serif">Inference speed</p><p style="margin-top: 4px; margin-bottom: 20px; max-width: 30ch; font: 400 13.5px/1.5 Geist, system-ui, sans-serif; color: #68658c">At 384×384. CountTX runs at 3.2 FPS and CountGD at 1.3.</p></div>
+<div role="listitem" style="padding-top: 24px; border-top: 1px solid #e5e0f0; min-width: 0"><p style="font: 400 clamp(2.7rem, 1.9rem + 2.4vw, 4.4rem)/1 Instrument Serif, Georgia, serif; letter-spacing: -.02em">41.77<small style="margin-left: 6px; font: 500 14px/1 Geist Mono, ui-monospace, monospace; letter-spacing: 0; color: #68658c">M</small></p><p style="margin-top: 14px; font: 600 14.5px/1.35 Geist, system-ui, sans-serif">Parameters</p><p style="margin-top: 4px; margin-bottom: 20px; max-width: 30ch; font: 400 13.5px/1.5 Geist, system-ui, sans-serif; color: #68658c">CountTX has 161.08 M and CountGD 213.00 M.</p></div>
+<div role="listitem" style="padding-top: 24px; border-top: 1px solid #e5e0f0; min-width: 0"><p style="font: 400 clamp(2.7rem, 1.9rem + 2.4vw, 4.4rem)/1 Instrument Serif, Georgia, serif; letter-spacing: -.02em">4.31<small style="margin-left: 6px; font: 500 14px/1 Geist Mono, ui-monospace, monospace; letter-spacing: 0; color: #68658c">MAE</small></p><p style="margin-top: 14px; font: 600 14.5px/1.35 Geist, system-ui, sans-serif">CARPK, zero-shot</p><p style="margin-top: 4px; margin-bottom: 20px; max-width: 30ch; font: 400 13.5px/1.5 Geist, system-ui, sans-serif; color: #68658c">Trained on FSC-147 only, tested on drone images of cars.</p></div>
+</div>
+
+<article style="max-width: 1060px; margin: 0 auto">
+
+<section id="abstract" style="padding-top: 64px">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Abstract</p>
+<h2 style="margin-top: 14px; max-width: 720px; font: 400 clamp(2.15rem, 1.5rem + 2.1vw, 3.25rem)/1.03 Instrument Serif, Georgia, serif; letter-spacing: -.016em; text-wrap: balance">Fast detectors are not yet accurate counters</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; align-items: flex-start; margin-top: 20px">
+<div style="flex: 999 1 520px; max-width: 700px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 1.19rem; line-height: 1.62; text-wrap: pretty">Text-guided open-vocabulary object counting (TOOC) counts the objects named by a text prompt. Existing TOOC methods are accurate but expensive, and real-time open-vocabulary detectors are fast but inaccurate at counting.</p>
+<p style="color: #3b3961; text-wrap: pretty">Efficient counting needs two abilities that these detectors do not fully provide: combining scene context with local instance details, and matching a category prompt to visual counting units at different scales. MambaCount is a linear-complexity framework built around both. Spatial Sparse State Space Duality (S<sup>4</sup>D) combines non-causal state space modelling with sparse local interaction and adjusts their contributions at each spatial location.</p>
+<p style="color: #3b3961; text-wrap: pretty">Multi-Granularity Prototypes (MGP) build text-relevant visual prototypes from several feature levels, which improves the alignment between prompts and object instances. On FSC-147, MambaCount reaches a test MAE of 12.23, a strong balance of accuracy and efficiency among single-pass methods that use neither secondary querying nor auxiliary priors.</p>
+</div>
+<aside style="flex: 1 1 220px; max-width: 264px; padding-top: 4px; font: 400 13.5px/1.55 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">FSC-147</b> has 6,135 images in 147 categories with more than 200k annotated instances. FSC-147 and REC-8K results are trained in-task. CARPK is cross-dataset zero-shot.</aside>
+</div>
+</section>
+
+<section id="motivation" style="padding-top: 64px">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Motivation</p>
+<h2 style="margin-top: 14px; max-width: 720px; font: 400 clamp(2.15rem, 1.5rem + 2.1vw, 3.25rem)/1.03 Instrument Serif, Georgia, serif; letter-spacing: -.016em; text-wrap: balance">Why fast detection does not carry over to counting</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; align-items: flex-start; margin-top: 20px">
+<div style="flex: 999 1 520px; max-width: 700px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="color: #3b3961; text-wrap: pretty">Existing TOOC methods are expensive along two different axes. CLIP-based counters use standard Transformer blocks, whose self-attention grows quadratically with the number of visual tokens. GroundingDINO-based counters work under a fixed query budget: when the object count exceeds it, the image is cropped and queried again, so cost grows with the number of objects.</p>
+<p style="color: #3b3961; text-wrap: pretty">Real-time open-vocabulary detectors such as YOLO-World and YOLOE run much faster, yet their counting errors stay far higher. Two bottlenecks explain the gap. Interaction operators trade global context against local structure, and counting needs both. A prompt can also refer to units of different granularity: “grapes” may mean single grapes or whole bunches. Plain Mamba adds two limits of its own, a causal direction that 2D features do not have and no strong local spatial bias.</p>
+</div>
+<aside style="flex: 1 1 220px; max-width: 264px; padding-top: 4px; font: 400 13.5px/1.55 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">SSD</b> stands for State Space Duality, the attention-like form of the Mamba update. S<sup>4</sup>D keeps that form and removes the causal mask.</aside>
+</div>
+<figure class="plate"><div class="f1-head" role="group" aria-label="Panel of the figure"><button type="button" class="f1-chip" data-f1="a" aria-current="false">Accuracy efficiency gap</button><button type="button" class="f1-chip" data-f1="b" aria-current="false">Efficient global interaction</button><button type="button" class="f1-chip" data-f1="c" aria-current="false">Granularity mismatch</button><button type="button" class="f1-chip f1-play" id="f1-play" aria-label="Pause">Pause</button></div><svg id="fig1" class="fig1" viewBox="0 0 1500 452" role="img" aria-label="Three panels. Left: MAE against FPS, where YOLO-World and YOLOE are fast with MAE near 30, and OVID and CountGD are slower with MAE between 12 and 16. Middle: MAE and RMSE of Transformer, Mamba, MLLA and PST operators; PST has the lowest MAE at 14.28 and Mamba the lowest RMSE at 116.83. Right: the prompt grapes matched to a single grape, a bunch, or several bunches." font-family="'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Comic Sans', cursive, sans-serif" style="display: block; width: 100%; height: auto"><defs><marker id="f1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#5b3da8"/></marker></defs><g class="pn pn1"><text x="296.5" y="37.5" font-size="28" font-weight="700" fill="#0b1f5c" text-anchor="middle">Accuracy efficiency gap</text><line x1="72" y1="46.9" x2="558" y2="46.9" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="65" y1="46.9" x2="69.3" y2="46.9" stroke="#4b1d8f" stroke-width="1.4"/><text x="57" y="51.1" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="end">40</text><line x1="72" y1="93.2" x2="558" y2="93.2" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="65" y1="93.2" x2="69.3" y2="93.2" stroke="#4b1d8f" stroke-width="1.4"/><text x="57" y="97.5" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="end">35</text><line x1="72" y1="141" x2="558" y2="141" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="65" y1="141" x2="69.3" y2="141" stroke="#4b1d8f" stroke-width="1.4"/><text x="57" y="145.2" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="end">30</text><line x1="72" y1="188.9" x2="558" y2="188.9" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="65" y1="188.9" x2="69.3" y2="188.9" stroke="#4b1d8f" stroke-width="1.4"/><text x="57" y="193.2" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="end">25</text><line x1="72" y1="236.7" x2="558" y2="236.7" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="65" y1="236.7" x2="69.3" y2="236.7" stroke="#4b1d8f" stroke-width="1.4"/><text x="57" y="240.9" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="end">20</text><line x1="72" y1="285.5" x2="558" y2="285.5" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="65" y1="285.5" x2="69.3" y2="285.5" stroke="#4b1d8f" stroke-width="1.4"/><text x="57" y="289.8" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="end">15</text><line x1="72" y1="333.8" x2="558" y2="333.8" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="65" y1="333.8" x2="69.3" y2="333.8" stroke="#4b1d8f" stroke-width="1.4"/><text x="57" y="338.1" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="end">10</text><line x1="65" y1="382.6" x2="69.3" y2="382.6" stroke="#4b1d8f" stroke-width="1.4"/><text x="57" y="386.9" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="end">5</text><line x1="143.5" y1="40" x2="143.5" y2="385" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="267.8" y1="40" x2="267.8" y2="385" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="393" y1="40" x2="393" y2="385" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><line x1="545" y1="40" x2="545" y2="385" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><path d="M69.3 387 L69.3 30 M65 37 L69.3 28 L73.6 37 M62 385 L564 385 M557 380.7 L566 385 L557 389.3" fill="none" stroke="#4b1d8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="71.7" y1="385" x2="71.7" y2="389" stroke="#4b1d8f" stroke-width="1.4"/><text x="71.7" y="405" font-size="12.5" fill="#4b1d8f" text-anchor="middle">10<tspan dy="-5" font-size="8.5">0</tspan></text><text x="71.7" y="422.8" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">1</text><line x1="241.5" y1="385" x2="241.5" y2="389" stroke="#4b1d8f" stroke-width="1.4"/><text x="241.5" y="405" font-size="12.5" fill="#4b1d8f" text-anchor="middle">10<tspan dy="-5" font-size="8.5">1</tspan></text><text x="241.5" y="422.8" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">10</text><line x1="393" y1="385" x2="393" y2="389" stroke="#4b1d8f" stroke-width="1.4"/><text x="393" y="405" font-size="12.5" fill="#4b1d8f" text-anchor="middle">10<tspan dy="-5" font-size="8.5">2</tspan></text><text x="393" y="422.8" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">100</text><line x1="545" y1="385" x2="545" y2="389" stroke="#4b1d8f" stroke-width="1.4"/><text x="545" y="405" font-size="12.5" fill="#4b1d8f" text-anchor="middle">10<tspan dy="-5" font-size="8.5">3</tspan></text><text x="545" y="422.8" font-size="12.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">1000</text><text x="16.5" y="210" transform="rotate(-90 16.5 210)" font-size="24" font-weight="700" fill="#4b1d8f" text-anchor="middle" dominant-baseline="middle">MAE ↓</text><text x="311.8" y="436.8" font-size="26" font-weight="700" fill="#4b1d8f" text-anchor="middle">FPS ↑</text><rect x="90.9" y="59.3" width="161.6" height="142" rx="7" fill="#fff" stroke="#b59be0" stroke-width="1.2"/><text x="101.4" y="76.3" font-size="10.6" font-weight="700" fill="#5b2bb5" text-anchor="start">Real-time detection methods</text><text x="124.3" y="97.4" font-size="11" font-weight="400" fill="#2a2350" text-anchor="start">YOLO-World</text><text x="124.3" y="117.5" font-size="11" font-weight="400" fill="#2a2350" text-anchor="start">YOLOE</text><line x1="100" y1="129" x2="245" y2="129" stroke="#b59be0" stroke-width="1"/><text x="101.4" y="147.1" font-size="10.6" font-weight="700" fill="#5b2bb5" text-anchor="start">Dedicated counting methods</text><text x="124.3" y="170.1" font-size="11" font-weight="400" fill="#2a2350" text-anchor="start">OVID</text><text x="124.3" y="190.2" font-size="11" font-weight="400" fill="#2a2350" text-anchor="start">CountGD</text><circle cx="108" cy="93.7" r="5.6" fill="#ad90d7" stroke="rgba(60,20,110,.35)" stroke-width="1"/><circle cx="108" cy="113.8" r="5.6" fill="#6b2db3" stroke="rgba(60,20,110,.35)" stroke-width="1"/><circle cx="108" cy="166.4" r="5.6" fill="#ae669b" stroke="rgba(60,20,110,.35)" stroke-width="1"/><circle cx="108" cy="186.5" r="5.6" fill="#9d4081" stroke="rgba(60,20,110,.35)" stroke-width="1"/><g class="co co1"><rect x="349.6" y="261" width="166.4" height="46" rx="6" fill="#f3effb" stroke="#b59be0" stroke-width="1.2"/><text x="358.7" y="280.8" font-size="13" font-weight="700" fill="#4b1d8f" text-anchor="start">Real-time detectors:</text><text x="358.7" y="297.5" font-size="11.5" font-weight="400" fill="#1d1d28" text-anchor="start">faster but less accurate</text></g><g class="co co2"><rect x="349.6" y="319.4" width="191.3" height="48.8" rx="6" fill="#f7ebf5" stroke="#d7a6d2" stroke-width="1.2"/><text x="358.7" y="340.1" font-size="13" font-weight="700" fill="#8a3b78" text-anchor="start">Dedicated counting methods:</text><text x="358.7" y="359.2" font-size="11.5" font-weight="400" fill="#1d1d28" text-anchor="start">more accurate but slower</text></g><circle class="halo dc" cx="102.3" cy="310.8" r="6.4" fill="none" stroke="#9d4081" stroke-width="1.6"/><g class="pt" style="--i:0"><circle cx="102.3" cy="310.8" r="6.4" fill="#9d4081" stroke="rgba(60,20,110,.35)" stroke-width="1"/></g><text x="116" y="319.9" font-size="11.5" font-weight="400" fill="#9d4081" text-anchor="start">CountGD</text><circle class="halo dc" cx="159.2" cy="278.3" r="6.4" fill="none" stroke="#ae669b" stroke-width="1.6"/><g class="pt" style="--i:1"><circle cx="159.2" cy="278.3" r="6.4" fill="#ae669b" stroke="rgba(60,20,110,.35)" stroke-width="1"/></g><text x="172" y="282.2" font-size="11.5" font-weight="400" fill="#9d4081" text-anchor="start">OVID</text><circle class="halo rt" cx="403" cy="124.8" r="6.4" fill="none" stroke="#ad90d7" stroke-width="1.6"/><g class="pt" style="--i:2"><circle cx="403" cy="124.8" r="6.4" fill="#ad90d7" stroke="rgba(60,20,110,.35)" stroke-width="1"/></g><text x="412" y="125.9" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="start">YOLO-World</text><circle class="halo rt" cx="489.2" cy="140.6" r="6.4" fill="none" stroke="#6b2db3" stroke-width="1.6"/><g class="pt" style="--i:3"><circle cx="489.2" cy="140.6" r="6.4" fill="#6b2db3" stroke="rgba(60,20,110,.35)" stroke-width="1"/></g><text x="500.7" y="158.4" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="start">YOLOE</text></g><g class="pn pn2"><text x="838.6" y="37.5" font-size="28" font-weight="700" fill="#0b1f5c" text-anchor="middle">Efficient global interaction</text><g class="sp sp1"><text x="829" y="61.6" font-size="19.5" font-weight="400" fill="#0b1f5c" text-anchor="middle">MAE comparison</text><line x1="667" y1="73" x2="667" y2="203.5" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="667" y="220.4" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">14.0</text><line x1="722" y1="73" x2="722" y2="203.5" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="722" y="220.4" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">14.5</text><line x1="778.5" y1="73" x2="778.5" y2="203.5" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="778.5" y="220.4" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">15.0</text><line x1="836.4" y1="73" x2="836.4" y2="203.5" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="836.4" y="220.4" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">15.5</text><line x1="892.9" y1="73" x2="892.9" y2="203.5" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="892.9" y="220.4" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">16.0</text><line x1="951.6" y1="73" x2="951.6" y2="203.5" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="951.6" y="220.4" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">16.5</text><line x1="1006.6" y1="73" x2="1006.6" y2="203.5" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="1006.6" y="220.4" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">17.0</text><line x1="654.5" y1="203.5" x2="1034.5" y2="203.5" stroke="#4b1d8f" stroke-width="1.3"/><text x="671" y="82.7" font-size="13.5" font-weight="700" fill="#0b1f5c" text-anchor="end">Transformer</text><text x="671" y="94.6" font-size="9.3" font-weight="400" fill="#7b5fc0" text-anchor="end">Standard</text><line x1="677" y1="80.3" x2="990.5" y2="80.3" stroke="#bdb3dc" stroke-width="1" stroke-dasharray="2 3"/><g class="dot" style="--j:0;--from:-172.6px"><circle cx="849.6" cy="80.3" r="5.2" fill="#5283c4"/></g><text x="998" y="84.9" font-size="13.5" font-weight="400" fill="#0b1f5c" text-anchor="start" class="val" style="--j:0">15.72</text><text x="671" y="115" font-size="13.5" font-weight="700" fill="#028a80" text-anchor="end">Mamba</text><text x="671" y="126.9" font-size="9.3" font-weight="400" fill="#7b5fc0" text-anchor="end">State Space</text><line x1="677" y1="111.9" x2="990.5" y2="111.9" stroke="#bdb3dc" stroke-width="1" stroke-dasharray="2 3"/><g class="dot" style="--j:1;--from:-168.2px"><circle cx="845.2" cy="111.9" r="5.2" fill="#028a80"/></g><text x="998" y="116.5" font-size="13.5" font-weight="400" fill="#0b1f5c" text-anchor="start" class="val" style="--j:1">15.69</text><text x="671" y="146.5" font-size="13.5" font-weight="700" fill="#7055ac" text-anchor="end">MLLA</text><text x="671" y="158.4" font-size="9.3" font-weight="400" fill="#7b5fc0" text-anchor="end">Linear</text><line x1="677" y1="144.1" x2="990.5" y2="144.1" stroke="#bdb3dc" stroke-width="1" stroke-dasharray="2 3"/><g class="dot" style="--j:2;--from:-306.8px"><circle cx="983.8" cy="144.1" r="5.2" fill="#7055ac"/></g><text x="998" y="148.7" font-size="13.5" font-weight="400" fill="#0b1f5c" text-anchor="start" class="val" style="--j:2">16.87</text><text x="671" y="179.5" font-size="13.5" font-weight="700" fill="#e06807" text-anchor="end">PST</text><text x="671" y="191.4" font-size="9.3" font-weight="400" fill="#7b5fc0" text-anchor="end">Sparse</text><line x1="677" y1="174.9" x2="990.5" y2="174.9" stroke="#bdb3dc" stroke-width="1" stroke-dasharray="2 3"/><g class="dot" style="--j:3;--from:-15.6px"><circle class="ring" cx="692.6" cy="174.9" r="10" fill="#fff" stroke="#e06807" stroke-width="1.6"/><circle cx="692.6" cy="174.9" r="5.2" fill="#e06807"/></g><text x="692.6" y="196" font-size="10.5" font-weight="400" fill="#e06807" text-anchor="middle">best</text><text x="708" y="179.5" font-size="13.5" font-weight="400" fill="#e06807" text-anchor="start" class="val" style="--j:3">14.28</text></g><g class="sp sp2"><text x="829" y="257.6" font-size="19.5" font-weight="400" fill="#0b1f5c" text-anchor="middle">RMSE comparison</text><line x1="693.3" y1="269" x2="693.3" y2="406.8" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="693.3" y="423.7" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">115</text><line x1="754" y1="269" x2="754" y2="406.8" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="754" y="423.7" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">120</text><line x1="826" y1="269" x2="826" y2="406.8" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="826" y="423.7" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">125</text><line x1="901.7" y1="269" x2="901.7" y2="406.8" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="901.7" y="423.7" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">130</text><line x1="966" y1="269" x2="966" y2="406.8" stroke="#cfc4ea" stroke-width="1" stroke-dasharray="3 3"/><text x="966" y="423.7" font-size="11.5" font-weight="400" fill="#4b1d8f" text-anchor="middle">135</text><line x1="654.5" y1="406.8" x2="1034.5" y2="406.8" stroke="#4b1d8f" stroke-width="1.3"/><text x="671" y="276.4" font-size="13.5" font-weight="700" fill="#0b1f5c" text-anchor="end">Transformer</text><text x="671" y="288.3" font-size="9.3" font-weight="400" fill="#7b5fc0" text-anchor="end">Standard</text><line x1="677" y1="275.5" x2="990.5" y2="275.5" stroke="#bdb3dc" stroke-width="1" stroke-dasharray="2 3"/><g class="dot" style="--j:0;--from:-191px"><circle cx="868" cy="275.5" r="5.2" fill="#5283c4"/></g><text x="988" y="280.1" font-size="13.5" font-weight="400" fill="#0b1f5c" text-anchor="start" class="val" style="--j:0">125.57</text><text x="671" y="310.9" font-size="13.5" font-weight="700" fill="#028a80" text-anchor="end">Mamba</text><text x="671" y="322.8" font-size="9.3" font-weight="400" fill="#7b5fc0" text-anchor="end">State Space</text><line x1="677" y1="308.5" x2="990.5" y2="308.5" stroke="#bdb3dc" stroke-width="1" stroke-dasharray="2 3"/><g class="dot" style="--j:1;--from:-17px"><circle class="ring" cx="694" cy="308.5" r="10" fill="#fff" stroke="#028a80" stroke-width="1.6"/><circle cx="694" cy="308.5" r="5.2" fill="#028a80"/></g><text x="694" y="329.6" font-size="10.5" font-weight="400" fill="#028a80" text-anchor="middle">best</text><text x="988" y="313.1" font-size="13.5" font-weight="400" fill="#028a80" text-anchor="start" class="val" style="--j:1">116.83</text><text x="671" y="343.9" font-size="13.5" font-weight="700" fill="#7055ac" text-anchor="end">MLLA</text><text x="671" y="355.8" font-size="9.3" font-weight="400" fill="#7b5fc0" text-anchor="end">Linear</text><line x1="677" y1="345.9" x2="990.5" y2="345.9" stroke="#bdb3dc" stroke-width="1" stroke-dasharray="2 3"/><g class="dot" style="--j:2;--from:-315.7px"><circle cx="992.7" cy="345.9" r="5.2" fill="#7055ac"/></g><text x="1004" y="350.5" font-size="13.5" font-weight="400" fill="#0b1f5c" text-anchor="start" class="val" style="--j:2">134.68</text><text x="671" y="379.8" font-size="13.5" font-weight="700" fill="#e06807" text-anchor="end">PST</text><text x="671" y="391.7" font-size="9.3" font-weight="400" fill="#7b5fc0" text-anchor="end">Sparse</text><line x1="677" y1="381.1" x2="990.5" y2="381.1" stroke="#bdb3dc" stroke-width="1" stroke-dasharray="2 3"/><g class="dot" style="--j:3;--from:-260.7px"><circle cx="937.7" cy="381.1" r="5.2" fill="#e06807"/></g><text x="952" y="385.7" font-size="13.5" font-weight="400" fill="#e06807" text-anchor="start" class="val" style="--j:3">127.65</text></g></g><g class="pn pn3"><text x="1280" y="37.5" font-size="28" font-weight="700" fill="#0b1f5c" text-anchor="middle">Granularity mismatch</text><image class="tile" style="--i:0" x="1179.8" y="62.8" width="192.4" height="100.4" preserveAspectRatio="none" href="assets/fig1-tile-1.webp"/><image class="tile" style="--i:1" x="1072.8" y="197.8" width="63.4" height="59.4" preserveAspectRatio="none" href="assets/fig1-tile-2.webp"/><image class="tile" style="--i:2" x="1414.8" y="184.8" width="74.4" height="75.4" preserveAspectRatio="none" href="assets/fig1-tile-3.webp"/><image class="tile" style="--i:3" x="1115.8" y="317.8" width="81.4" height="97.4" preserveAspectRatio="none" href="assets/fig1-tile-4.webp"/><image class="tile" style="--i:4" x="1231.8" y="319.8" width="82.4" height="95.4" preserveAspectRatio="none" href="assets/fig1-tile-5.webp"/><image class="tile" style="--i:5" x="1347.8" y="323.8" width="92.4" height="96.4" preserveAspectRatio="none" href="assets/fig1-tile-6.webp"/><g class="gbox"><rect x="1198" y="192" width="150" height="69" rx="8" fill="#fff" stroke="#5b3da8" stroke-width="1.6"/><text x="1273" y="236" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#0b1f5c" text-anchor="middle">“grapes”</text></g><path class="ant" d="M1273 191 L1273 166" fill="none" stroke="#5b3da8" stroke-width="1.2" stroke-dasharray="3 2.5" marker-end="url(#f1a)"/><path class="ant" d="M1196 228 L1139 228" fill="none" stroke="#5b3da8" stroke-width="1.2" stroke-dasharray="3 2.5" marker-end="url(#f1a)" marker-start="url(#f1a)"/><path class="ant" d="M1350 228 L1413 228" fill="none" stroke="#5b3da8" stroke-width="1.2" stroke-dasharray="3 2.5" marker-end="url(#f1a)" marker-start="url(#f1a)"/><path d="M1273 262 L1273 275" stroke="#e06807" stroke-width="1.2" stroke-dasharray="3 2.5"/><g class="qm"><circle cx="1273" cy="286" r="10.3" fill="#fff" stroke="#e06807" stroke-width="1.4"/><text x="1273" y="290.8" font-size="14" font-weight="700" fill="#e06807" text-anchor="middle">?</text></g><path class="ant" d="M1273 297 L1273 319" fill="none" stroke="#5b3da8" stroke-width="1.2" stroke-dasharray="3 2.5" marker-end="url(#f1a)"/><path class="ant" d="M1273 312 L1162 312 L1162 317.5" fill="none" stroke="#5b3da8" stroke-width="1.2" stroke-dasharray="3 2.5" marker-end="url(#f1a)"/><path class="ant" d="M1273 312 L1399 312 L1399 323" fill="none" stroke="#5b3da8" stroke-width="1.2" stroke-dasharray="3 2.5" marker-end="url(#f1a)"/></g></svg><figcaption style="margin-top: 14px; max-width: 92ch; font: 400 14px/1.6 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">Motivation.</b> Left: real-time detectors are fast but count less accurately than dedicated counters. Middle: no interaction operator is best on both MAE and RMSE. Right: one prompt can refer to counting units of different granularity.</figcaption></figure>
+<div style="overflow-x: auto; margin-top: 36px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Block</th><th style="text-align: left">Cost in tokens</th><th style="text-align: left">Spatial modelling</th></tr></thead>
+<tbody>
+<tr><td>Transformer attention</td><td style="text-align: left">Quadratic</td><td style="text-align: left">Bidirectional and global</td></tr>
+<tr><td>Mamba (SSD)</td><td style="text-align: left">Linear</td><td style="text-align: left">Causal 1D scan, no strong local spatial bias</td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">S<sup>4</sup>D (ours)</td><td style="text-align: left">Linear</td><td style="text-align: left">Non-causal 2D, local and global branches, token selection</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="method" style="padding-top: 64px">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Method</p>
+<h2 style="margin-top: 14px; max-width: 720px; font: 400 clamp(2.15rem, 1.5rem + 2.1vw, 3.25rem)/1.03 Instrument Serif, Georgia, serif; letter-spacing: -.016em; text-wrap: balance">Text picks the prototypes, S<sup>4</sup>D does the counting</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; align-items: flex-start; margin-top: 20px">
+<p style="flex: 999 1 520px; max-width: 700px; min-width: 0; font-size: 1.19rem; line-height: 1.62; text-wrap: pretty">MambaCount improves on <a href="https://arxiv.org/abs/2606.17561">RT-Counter</a>, our real-time text-guided counter, with two new parts: the S<sup>4</sup>D block and Multi-Granularity Prototypes. It predicts a point for each object and counts the points.</p>
+<aside style="flex: 1 1 220px; max-width: 264px; padding-top: 4px; font: 400 13.5px/1.55 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">Training</b> 200 epochs, batch size 8, Adam, seed 42, at 384×384. Learning rate 1e-4 for the fusion module and 1e-5 elsewhere. Points are matched one to one with the Hungarian algorithm.</aside>
+</div>
+
+<figure id="pl" class="pl" style="margin-top: 36px; padding: clamp(16px, 2.6vw, 28px); border-radius: 28px; background: #110c30; color: #eef2f8">
+<div class="pl-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 14px"><div role="group" aria-label="Pipeline stage" style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" class="pl-chip" data-chip="1" aria-current="true"><b>1</b><span>Encode</span><i></i></button><button type="button" class="pl-chip" data-chip="2" aria-current="false"><b>2</b><span>Prototypes</span><i></i></button><button type="button" class="pl-chip" data-chip="3" aria-current="false"><b>3</b><span>S<sup>4</sup>D decode</span><i></i></button><button type="button" class="pl-chip" data-chip="4" aria-current="false"><b>4</b><span>Points</span><i></i></button></div><button type="button" id="pl-play" aria-label="Pause" style="width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(180, 200, 230, .24); background: transparent; color: #eef2f8"><svg viewBox="0 0 14 14" width="14" height="14" fill="currentColor" aria-hidden="true"><path id="pl-icon" d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></button></div>
+<div style="overflow-x: auto">
+<div id="pl-host" style="position: relative; width: 1000px; height: 300px; margin: 0 auto; font: 400 12px/16px Geist, system-ui, sans-serif">
+<svg id="pl-wires" viewBox="0 0 1000 300" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1000px; height: 300px; overflow: visible"><defs><marker id="pl-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#8792a3"/></marker><marker id="pl-ah-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#b79cf0"/></marker></defs><path class="wire" data-s="1" d="M112 86 L142 86"/><path class="wire" data-s="1" d="M284 86 L314 86"/><path class="wire" data-s="1" d="M396 86 L426 86"/><path class="wire" data-s="1" d="M112 228 L142 228"/><path class="wire" data-s="1" d="M284 228 L298 228"/><path class="wire" data-s="2" d="M352 228 L374 228"/><path class="wire" data-s="2" d="M458 124 L458 160 L416 160 L416 194"/><path class="wire" data-s="2" d="M456 228 L468 228"/><path class="wire" data-s="3" d="M490 86 L620 86 L620 125"/><path class="wire" data-s="3" d="M536 228 L563 228"/><path class="wire" data-s="3" d="M668 172 L668 203"/><path class="wire" data-s="4" d="M788 174 L833 174"/></svg>
+<div class="card" data-s="1" style="position: absolute; left: 0px; top: 48px; width: 112px; height: 76px; box-sizing: border-box; padding: 0; display: flex; align-items: center; justify-content: center; text-align: center; background: #1c1648; border: 1px solid rgba(180, 200, 230, .2); border-radius: 10px; color: #bcc6d4"><img src="assets/photo-input.webp" alt="Input image" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9px"></div>
+<div class="card" data-s="1" style="position: absolute; left: 144px; top: 54px; width: 140px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1c1648; border: 1px solid rgba(180, 200, 230, .2); border-radius: 10px; color: #bcc6d4"><span><b style="font-size: 14px; color: #eef2f8">Image Encoder</b><br>YOLOv11s</span></div>
+<div class="card" data-s="1" style="position: absolute; left: 316px; top: 54px; width: 80px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1c1648; border: 1px solid rgba(180, 200, 230, .2); border-radius: 10px; color: #bcc6d4"><span><b style="font-size: 14px; color: #eef2f8">PAN</b><br>3 scales</span></div>
+<svg class="glyph" data-s="1" role="img" aria-label="Multi-scale visual features" viewBox="0 0 62 64" width="62" height="64" style="position: absolute; left: 428px; top: 56px; overflow: visible"><g stroke="#6aa84f" stroke-width="1.4" stroke-linejoin="round"><polygon points="2,46 18,32 60,32 44,46" fill="#dae8fc"/><polygon points="44,46 60,32 60,47 44,61" fill="#b4c7e7"/><rect x="2" y="46" width="42" height="15" fill="#d5e8d4"/></g><g stroke="#bf9000" stroke-width="1.4" stroke-linejoin="round"><polygon points="2,31 18,17 60,17 44,31" fill="#dae8fc"/><polygon points="44,31 60,17 60,32 44,46" fill="#b4c7e7"/><rect x="2" y="31" width="42" height="15" fill="#fff2cc"/></g><g stroke="#6aa84f" stroke-width="1.4" stroke-linejoin="round"><polygon points="2,16 18,2 60,2 44,16" fill="#dae8fc"/><polygon points="44,16 60,2 60,17 44,31" fill="#b4c7e7"/><rect x="2" y="16" width="42" height="15" fill="#d5e8d4"/></g></svg>
+<div class="card" data-s="1" style="position: absolute; left: 0px; top: 196px; width: 112px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1c1648; border: 1px solid rgba(180, 200, 230, .2); border-radius: 10px; color: #bcc6d4"><span><b style="font: italic 400 20px/1.2 Instrument Serif, Georgia, serif; color: #eef2f8">“Apples”</b><br>text prompt</span></div>
+<div class="card" data-s="1" style="position: absolute; left: 144px; top: 196px; width: 140px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1c1648; border: 1px solid rgba(180, 200, 230, .2); border-radius: 10px; color: #bcc6d4"><span><b style="font-size: 14px; color: #eef2f8">Text Encoder</b><br>MobileCLIP · frozen</span></div>
+<svg class="glyph" data-s="1" role="img" aria-label="Text features" viewBox="0 0 54 26" width="54" height="26" style="position: absolute; left: 300px; top: 214px; overflow: visible"><g stroke="#ea9a9a" stroke-width="1.4" stroke-linejoin="round"><polygon points="2,8 8,3 52,3 46,8" fill="#fbdcdc"/><polygon points="46,8 52,3 52,17 46,22" fill="#c9a0a0"/><rect x="2" y="8" width="44" height="14" fill="#f8cecc"/></g></svg>
+<div class="card" data-s="2" style="position: absolute; left: 376px; top: 196px; width: 80px; height: 64px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1c1648; border: 1px solid rgba(180, 200, 230, .2); border-radius: 10px; color: #bcc6d4"><span><b style="font-size: 14px; color: #eef2f8">MGP</b><br>top-16</span></div>
+<svg class="glyph" data-s="2" role="img" aria-label="Fine-to-coarse prototypes" viewBox="0 0 66 48" width="66" height="48" style="position: absolute; left: 470px; top: 204px; overflow: visible"><g stroke="#bf9000" stroke-width="1.4" stroke-linejoin="round"><polygon points="20,9 26,4 66,4 60,9" fill="#fff2cc"/><polygon points="60,9 66,4 66,18 60,23" fill="#bdbdbd"/><rect x="20" y="9" width="40" height="14" fill="#fff2cc"/></g><g stroke="#6aa84f" stroke-width="1.4" stroke-linejoin="round"><polygon points="14,16 20,11 60,11 54,16" fill="#d5e8d4"/><polygon points="54,16 60,11 60,25 54,30" fill="#bdbdbd"/><rect x="14" y="16" width="40" height="14" fill="#d5e8d4"/></g><g stroke="#7ea6e0" stroke-width="1.4" stroke-linejoin="round"><polygon points="8,23 14,18 54,18 48,23" fill="#dae8fc"/><polygon points="48,23 54,18 54,32 48,37" fill="#bdbdbd"/><rect x="8" y="23" width="40" height="14" fill="#dae8fc"/></g><g stroke="#ea9a9a" stroke-width="1.4" stroke-linejoin="round"><polygon points="2,30 8,25 48,25 42,30" fill="#f8cecc"/><polygon points="42,30 48,25 48,39 42,44" fill="#bdbdbd"/><rect x="2" y="30" width="40" height="14" fill="#f8cecc"/></g></svg>
+<div class="card" data-s="3" style="position: absolute; left: 548px; top: 70px; width: 240px; height: 208px; box-sizing: border-box; background: rgba(241, 156, 153, .07); border: 1px solid rgba(241, 156, 153, .55); border-radius: 12px"></div>
+<div style="position: absolute; left: 640px; top: 80px; width: 138px; text-align: right; font: 500 11px/16px Geist Mono, ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #8792a3">Decoder block ×2</div>
+<div class="card" data-s="3" style="position: absolute; left: 566px; top: 128px; width: 204px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgba(244, 182, 194, .16); border: 1px solid #f08a9b; border-radius: 6px; color: #ffd0d8; font-weight: 600; font-size: 14px">S<sup>4</sup>D block</div>
+<div class="card" data-s="3" style="position: absolute; left: 566px; top: 206px; width: 204px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(251, 229, 214, .13); border: 1px solid #e08a4a; border-radius: 6px; color: #ffd9bd; font-weight: 600; font-size: 14px">CrossAttn<span style="font-weight: 400; font-size: 12px; color: #bcc6d4">key · value</span></div>
+<div class="card" data-s="4" style="position: absolute; left: 836px; top: 118px; width: 164px; height: 111px; box-sizing: border-box; padding: 0; display: flex; align-items: center; justify-content: center; text-align: center; background: #1c1648; border: 1px solid rgba(180, 200, 230, .2); border-radius: 10px; color: #bcc6d4"><img src="assets/photo-pred.webp" alt="Output image with predicted points and the count 20" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9px"></div>
+<div style="position: absolute; left: 836px; top: 236px; width: 164px; text-align: center; font-size: 12px; line-height: 16px; color: #8792a3">point head → count</div>
+<div style="position: absolute; left: 0px; top: 20px; width: 80px; font: 500 11px/16px Geist Mono, ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #8792a3">Vision</div>
+<div style="position: absolute; left: 0px; top: 168px; width: 90px; font: 500 11px/16px Geist Mono, ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #8792a3">Language</div>
+<div style="position: absolute; left: 436px; top: 34px; width: 46px; text-align: center; font: italic 400 17px/18px Instrument Serif, Georgia, serif; color: #bcc6d4">E<sub>v</sub></div>
+<div style="position: absolute; left: 302px; top: 194px; width: 46px; text-align: center; font: italic 400 17px/18px Instrument Serif, Georgia, serif; color: #bcc6d4">E<sub>t</sub></div>
+<div style="position: absolute; left: 476px; top: 182px; width: 54px; text-align: center; font: italic 400 17px/18px Instrument Serif, Georgia, serif; color: #bcc6d4">M<sub>p</sub></div>
+<div style="position: absolute; left: 280px; top: 152px; width: 128px; text-align: right; font-size: 12px; line-height: 16px; color: #8792a3">multi-scale features</div>
+<svg id="pl-fx" viewBox="0 0 1000 300" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1000px; height: 300px; overflow: visible; pointer-events: none"><defs><filter id="pl-glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path data-r="1" d="M112 86 L142 86" fill="none" stroke="none"/><path data-r="1" d="M284 86 L314 86" fill="none" stroke="none"/><path data-r="1" d="M396 86 L426 86" fill="none" stroke="none"/><path data-r="1" d="M112 228 L142 228" fill="none" stroke="none"/><path data-r="1" d="M284 228 L298 228" fill="none" stroke="none"/><path data-r="2" d="M352 228 L374 228" fill="none" stroke="none"/><path data-r="2" d="M458 124 L458 160 L416 160 L416 194" fill="none" stroke="none"/><path data-r="2" d="M456 228 L468 228" fill="none" stroke="none"/><path data-r="3" d="M490 86 L620 86 L620 125" fill="none" stroke="none"/><path data-r="3" d="M536 228 L563 228" fill="none" stroke="none"/><path data-r="3" d="M668 172 L668 203" fill="none" stroke="none"/><path data-r="4" d="M788 174 L833 174" fill="none" stroke="none"/></svg>
+</div>
+</div>
+<div id="pl-panels" style="margin-top: 16px; border-top: 1px solid rgba(180, 200, 230, .14)">
+<div data-stage-panel="1" class="pl-panel"><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px"><span aria-hidden="true" style="font: italic 400 52px/.82 Instrument Serif, Georgia, serif; color: #b79cf0">1</span><div><h3 style="font: 600 17.5px/1.35 Geist, system-ui, sans-serif; color: #eef2f8">Encode<span style="margin-left: 10px; font: 500 11.5px/1 Geist Mono, ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8792a3">image and text</span></h3><p style="margin-top: 8px; font-size: 16px; line-height: 1.68; color: #bcc6d4">A YOLOv11s backbone from the YOLOE framework extracts hierarchical features, and a PAN aggregates them at 1/8, 1/16 and 1/32 of the input size. A frozen MobileCLIP text encoder embeds the prompt.</p></div></div><div style="min-width: 0"><div class="tour" data-wide data-ar="4.0"><img src="assets/fig2-overview.svg" width="1500" height="375" alt="Paper figure: overview of MambaCount. An image encoder with PAN and a text encoder feed MGP and a two-layer decoder of S4D and cross-attention blocks."></div><div class="shots" role="group" aria-label="Views of the figure"><button type="button" class="shot" data-shot="0,0,1,1" aria-pressed="true">Overview</button><button type="button" class="shot" data-shot="0,0,0.56,1" aria-pressed="false">Encoders</button></div></div></div>
+<div data-stage-panel="2" class="pl-panel"><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px"><span aria-hidden="true" style="font: italic 400 52px/.82 Instrument Serif, Georgia, serif; color: #b79cf0">2</span><div><h3 style="font: 600 17.5px/1.35 Geist, system-ui, sans-serif; color: #eef2f8">Select prototypes<span style="margin-left: 10px; font: 500 11.5px/1 Geist Mono, ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8792a3">MGP</span></h3><p style="margin-top: 8px; font-size: 16px; line-height: 1.68; color: #bcc6d4">At each scale, similarity to the text ranks every location, and the top 16 visual tokens are gathered as prototypes. The prototypes from all levels are concatenated with the text features and interact through multi-head self-attention.</p></div></div><div style="min-width: 0"><div class="tour" data-ar="1.0128"><img src="assets/fig3-mgp.svg" width="1500" height="1481" alt="Paper figure: Multi-Granularity Prototypes. The text embedding selects tokens from three image feature levels, and MHSA fuses them into prototypes."></div><div class="shots" role="group" aria-label="Views of the figure"><button type="button" class="shot" data-shot="0,0,1,1" aria-pressed="true">MGP</button><button type="button" class="shot" data-shot="0.05,0.02,0.94,0.49" aria-pressed="false">Top-K per scale</button><button type="button" class="shot" data-shot="0.3,0.51,0.36,0.48" aria-pressed="false">MHSA fusion</button></div></div></div>
+<div data-stage-panel="3" class="pl-panel"><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px"><span aria-hidden="true" style="font: italic 400 52px/.82 Instrument Serif, Georgia, serif; color: #b79cf0">3</span><div><h3 style="font: 600 17.5px/1.35 Geist, system-ui, sans-serif; color: #eef2f8">Decode<span style="margin-left: 10px; font: 500 11.5px/1 Geist Mono, ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8792a3">S<sup>4</sup>D + cross-attention</span></h3><p style="margin-top: 8px; font-size: 16px; line-height: 1.68; color: #bcc6d4">A gated fusion layer integrates the multi-scale features. Each of the two decoder layers applies prototype-guided cross-attention, with M<sub>p</sub> as keys and values, and an S<sup>4</sup>D block for spatial refinement.</p></div></div><div style="min-width: 0"><div class="tour" data-ar="1.3275"><img src="assets/fig4-s4d.svg" width="1431" height="1078" alt="Paper figure: the S4D block, with panels for the decoder block, S4D, SSW and STS."></div><div class="shots" role="group" aria-label="Views of the figure"><button type="button" class="shot" data-shot="0,0,1,0.496" aria-pressed="true">a) S⁴D block</button><button type="button" class="shot" data-shot="0,0.505,0.458,0.495" aria-pressed="false">b) S⁴D</button><button type="button" class="shot" data-shot="0.458,0.505,0.542,0.291" aria-pressed="false">c) SSW</button><button type="button" class="shot" data-shot="0.458,0.797,0.542,0.203" aria-pressed="false">d) STS</button></div></div></div>
+<div data-stage-panel="4" class="pl-panel"><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px"><span aria-hidden="true" style="font: italic 400 52px/.82 Instrument Serif, Georgia, serif; color: #b79cf0">4</span><div><h3 style="font: 600 17.5px/1.35 Geist, system-ui, sans-serif; color: #eef2f8">Predict points<span style="margin-left: 10px; font: 500 11.5px/1 Geist Mono, ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8792a3">decoupled head</span></h3><p style="margin-top: 8px; font-size: 16px; line-height: 1.68; color: #bcc6d4">A decoupled head with two convolutional branches predicts confidence and location. Following P2PNet, the loss adds a localization term, weighted by 0.05, to the classification term.</p></div></div><div style="min-width: 0"><div class="tour" data-ar="4.0"><img src="assets/fig2-overview.svg" width="1500" height="375" alt="Paper figure: the decoder block and the output image with predicted points."><div class="wipe"><div class="wipe-box"><img src="assets/photo-input.webp" alt="Input photo for the prompt Apples: a basket of apples on grass beside a cat."><img class="wipe-top" src="assets/photo-pred.webp" alt="The same photo with one predicted point on each apple and the predicted count, 20."><i class="wipe-line"></i><span class="wipe-tag" style="left: 10px; color: #b79cf0">Predicted points</span><span class="wipe-tag" style="right: 10px; color: #eef2f8">Input</span></div></div></div><div class="shots" role="group" aria-label="Views of the figure"><button type="button" class="shot" data-shot="0.56,0,0.44,1" aria-pressed="true">Decoder output</button><button type="button" class="shot" data-shot="wipe" aria-pressed="false">Input to prediction</button></div></div></div>
+</div>
+<figcaption style="margin-top: 20px; max-width: 86ch; font: 400 15px/1.55 Geist, system-ui, sans-serif; color: #bcc6d4"><b style="font-weight: 600; color: #eef2f8">Pipeline.</b> The diagram follows the paper’s overview figure. The image path supplies the tokens E<sub>v</sub>, and the text path supplies the prototypes M<sub>p</sub> that those tokens attend to. The figures are vector redrawings of the paper’s figures, and the “Apples” photos come from the paper.</figcaption>
+</figure>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; align-items: flex-start; margin-top: 36px">
+<p style="flex: 999 1 520px; max-width: 700px; min-width: 0; color: #3b3961; text-wrap: pretty">Inside the S<sup>4</sup>D block, two branches read the same tokens. <b style="font-weight: 600; color: #12143c">MN-SSD</b>, a multi-head non-causal SSD, works directly on the 2D tokens and gives every location a global view. <b style="font-weight: 600; color: #12143c">SSW</b>, a spatial sparse window, attends over a sparse neighbourhood at dilation rates 1 and 3, which gives 3×3 and 7×7 receptive fields. <b style="font-weight: 600; color: #12143c">STS</b>, spatial token selection, predicts a mask M for every location and blends the two outputs. The cost stays linear in the number of tokens.</p>
+<aside style="flex: 1 1 220px; max-width: 264px; padding-top: 4px; font: 400 13.5px/1.55 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">Gate</b> σ is the sigmoid, Φ a lightweight depthwise-separable convolution over both branch outputs, and τ a learned temperature with a floor of 0.1. The gate is soft, so both branches are always evaluated.</aside>
+</div>
+<figure style="margin-top: 28px; padding: clamp(16px, 2.6vw, 28px); border-radius: 28px; background: #110c30; color: #eef2f8"><p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #8792a3">What one token can see</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 28px clamp(20px, 3vw, 44px); margin-top: 18px"><div style="min-width: 0"><p style="font: 500 11.5px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #bcc6d4">Mamba SSD · causal scan</p><svg class="rf" data-rf="causal" viewBox="0 0 198 198" role="img" aria-label="A 9 by 9 token grid. The query token sees only the tokens that come before it in raster order." style="display: block; width: 100%; max-width: 280px; height: auto; margin-top: 12px"><rect x="3" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="25" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="47" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="69" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="91" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="113" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="135" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="157" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="179" y="3" width="16" height="16" rx="3" fill="#7d8798"/><rect x="3" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="25" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="47" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="69" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="91" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="113" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="135" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="157" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="179" y="25" width="16" height="16" rx="3" fill="#7d8798"/><rect x="3" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="25" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="47" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="69" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="91" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="113" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="135" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="157" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="179" y="47" width="16" height="16" rx="3" fill="#7d8798"/><rect x="3" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="25" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="47" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="69" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="91" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="113" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="135" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="157" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="179" y="69" width="16" height="16" rx="3" fill="#7d8798"/><rect x="3" y="91" width="16" height="16" rx="3" fill="#7d8798"/><rect x="25" y="91" width="16" height="16" rx="3" fill="#7d8798"/><rect x="47" y="91" width="16" height="16" rx="3" fill="#7d8798"/><rect x="69" y="91" width="16" height="16" rx="3" fill="#7d8798"/><rect x="91" y="91" width="16" height="16" rx="3" fill="#ffffff"/><rect x="113" y="91" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="91" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="91" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="91" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="113" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="113" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="113" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="113" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="179" width="16" height="16" rx="3" fill="#221c52"/></svg><p style="margin-top: 12px; max-width: 34ch; font: 400 13.5px/1.5 Geist, system-ui, sans-serif; color: #bcc6d4">Only the tokens scanned earlier in the 1D order.</p></div><div style="min-width: 0"><p style="font: 500 11.5px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #b79cf0">MN-SSD · non-causal</p><svg class="rf" data-rf="global" viewBox="0 0 198 198" role="img" aria-label="A 9 by 9 token grid. The query token sees every other token." style="display: block; width: 100%; max-width: 280px; height: auto; margin-top: 12px"><rect x="3" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="113" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="3" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="3" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="113" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="25" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="3" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="113" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="47" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="3" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="113" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="69" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="3" y="91" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="91" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="91" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="91" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="91" width="16" height="16" rx="3" fill="#ffffff"/><rect x="113" y="91" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="91" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="91" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="91" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="3" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="113" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="113" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="3" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="113" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="135" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="3" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="113" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="157" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="3" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="25" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="47" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="69" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="91" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="113" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="135" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="157" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/><rect x="179" y="179" width="16" height="16" rx="3" fill="#8f6fe0"/></svg><p style="margin-top: 12px; max-width: 34ch; font: 400 13.5px/1.5 Geist, system-ui, sans-serif; color: #bcc6d4">Every token, in both directions, with no causal mask.</p></div><div style="min-width: 0"><p style="font: 500 11.5px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #f8c9a0">SSW · sparse window</p><svg class="rf" data-rf="ssw" viewBox="0 0 198 198" role="img" aria-label="A 9 by 9 token grid. The query token sees its 3 by 3 neighbours and eight more tokens three steps away." style="display: block; width: 100%; max-width: 280px; height: auto; margin-top: 12px"><rect x="3" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="113" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="3" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="25" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="25" width="16" height="16" rx="3" fill="#f8c9a0"/><rect x="47" y="25" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="25" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="25" width="16" height="16" rx="3" fill="#f8c9a0"/><rect x="113" y="25" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="25" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="25" width="16" height="16" rx="3" fill="#f8c9a0"/><rect x="179" y="25" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="113" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="47" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="69" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="69" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="69" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="69" width="16" height="16" rx="3" fill="#f0994a"/><rect x="91" y="69" width="16" height="16" rx="3" fill="#f0994a"/><rect x="113" y="69" width="16" height="16" rx="3" fill="#f0994a"/><rect x="135" y="69" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="69" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="69" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="91" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="91" width="16" height="16" rx="3" fill="#f8c9a0"/><rect x="47" y="91" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="91" width="16" height="16" rx="3" fill="#f0994a"/><rect x="91" y="91" width="16" height="16" rx="3" fill="#ffffff"/><rect x="113" y="91" width="16" height="16" rx="3" fill="#f0994a"/><rect x="135" y="91" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="91" width="16" height="16" rx="3" fill="#f8c9a0"/><rect x="179" y="91" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="113" width="16" height="16" rx="3" fill="#f0994a"/><rect x="91" y="113" width="16" height="16" rx="3" fill="#f0994a"/><rect x="113" y="113" width="16" height="16" rx="3" fill="#f0994a"/><rect x="135" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="113" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="113" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="135" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="157" width="16" height="16" rx="3" fill="#f8c9a0"/><rect x="47" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="157" width="16" height="16" rx="3" fill="#f8c9a0"/><rect x="113" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="157" width="16" height="16" rx="3" fill="#f8c9a0"/><rect x="179" y="157" width="16" height="16" rx="3" fill="#221c52"/><rect x="3" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="25" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="47" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="69" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="91" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="113" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="135" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="157" y="179" width="16" height="16" rx="3" fill="#221c52"/><rect x="179" y="179" width="16" height="16" rx="3" fill="#221c52"/></svg><p style="margin-top: 12px; max-width: 34ch; font: 400 13.5px/1.5 Geist, system-ui, sans-serif; color: #bcc6d4">A 3×3 neighbourhood at dilation 1 and at dilation 3, which spans 7×7.</p></div></div><figcaption style="margin-top: 18px; max-width: 86ch; font: 400 15px/1.55 Geist, system-ui, sans-serif; color: #bcc6d4"><b style="font-weight: 600; color: #eef2f8">Receptive fields.</b> The white token is the query. S<sup>4</sup>D runs the second and third views in parallel and lets STS mix them for each token.</figcaption></figure>
+<div role="math" aria-label="Y equals M times Y SSD plus one minus M times Y SSW. M equals sigmoid of Phi of both outputs divided by tau. Tau equals the absolute value of theta tau plus 0.1." style="margin-top: 28px; overflow-x: auto; padding: 22px; border-radius: 16px; background: #f5f2fb; text-align: center; white-space: nowrap; font: italic 400 26px/1.6 Instrument Serif, Georgia, serif; color: #12143c">
+<div>Y = M ∘ Y<sub style="font-style: normal">SSD</sub> + (1 − M) ∘ Y<sub style="font-style: normal">SSW</sub></div>
+<div>M = σ( Φ([Y<sub style="font-style: normal">SSD</sub>, Y<sub style="font-style: normal">SSW</sub>]) / τ ), &nbsp; τ = |θ<sub style="font-style: normal">τ</sub>| + 0.1</div>
+</div>
+</section>
+
+<section id="results" style="padding-top: 64px">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Results</p>
+<h2 style="margin-top: 14px; max-width: 720px; font: 400 clamp(2.15rem, 1.5rem + 2.1vw, 3.25rem)/1.03 Instrument Serif, Georgia, serif; letter-spacing: -.016em; text-wrap: balance">12.23 test MAE on FSC-147</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; align-items: flex-start; margin-top: 20px">
+<div style="flex: 999 1 520px; max-width: 700px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 1.19rem; line-height: 1.62; text-wrap: pretty">MambaCount scores lower test MAE than every density-based method, the point-based OVID, and CountGD without Adaptive Crop at 12.98.</p>
+<p style="color: #3b3961; text-wrap: pretty">The model was not designed for referring expressions, yet on REC-8K it reaches 5.42 test MAE, ahead of GroundingDINO and GroundingREC, with CAD-GD (Swin-B) stronger at 4.34. Trained on FSC-147 only, it transfers to CARPK at 4.31 MAE, ahead of CountTX, VLCounter and CLIP-Count and behind CountGD at 3.83.</p>
+</div>
+<aside style="flex: 1 1 220px; max-width: 264px; padding-top: 4px; font: 400 13.5px/1.55 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">Detectors</b> GroundingREC (10.12) and CountSE (7.84) report lower FSC-147 test MAE. Both rely on heavier GroundingDINO detection pipelines.</aside>
+</div>
+<div style="margin-top: 36px">
+<div role="group" aria-label="Benchmark" data-tabs style="display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 26px; background: #f5f2fb">
+<button type="button" class="tab" data-tab="fsc" aria-pressed="true" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">FSC-147</button>
+<button type="button" class="tab" data-tab="rec" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">REC-8K</button>
+<button type="button" class="tab" data-tab="carpk" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">CARPK, zero-shot</button>
+</div>
+<div data-panel="fsc">
+<div style="overflow-x: auto; margin-top: 14px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Method</th><th>Val MAE ↓</th><th>Val RMSE ↓</th><th>Test MAE ↓</th><th>Test RMSE ↓</th></tr></thead>
+<tbody>
+<tr><td>ZSC<small>Density · VAE</small></td><td>26.93</td><td>88.63</td><td>22.09</td><td>115.17</td></tr>
+<tr><td>CLIP-Count<small>Density · CLIP</small></td><td>18.79</td><td>61.18</td><td>17.78</td><td>106.62</td></tr>
+<tr><td>VLCounter<small>Density · CLIP</small></td><td>18.06</td><td>65.13</td><td>17.05</td><td>106.16</td></tr>
+<tr><td>CountTX<small>Density · OpenCLIP</small></td><td>17.33</td><td>61.58</td><td>16.28</td><td>106.41</td></tr>
+<tr><td>SDVPT-CounTX<small>Density · OpenCLIP</small></td><td>16.89</td><td>64.77</td><td>15.23</td><td>105.85</td></tr>
+<tr><td>CountGD †<small>Detection · GDINO</small></td><td>12.14</td><td><b>47.51</b></td><td>12.98</td><td>98.35</td></tr>
+<tr><td>GroundingREC<small>Detection · GDINO</small></td><td>10.06</td><td>58.62</td><td>10.12</td><td>107.19</td></tr>
+<tr><td>CountSE<small>Detection · GDINO</small></td><td><b>8.51</b></td><td>54.93</td><td><b>7.84</b></td><td><b>82.99</b></td></tr>
+<tr><td>OVID<small>Point · CLIP</small></td><td>17.87</td><td>64.18</td><td>15.61</td><td>98.73</td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">MambaCount (ours)<small>Point · YOLOE</small></td><td>13.22</td><td>53.62</td><td>12.23</td><td>105.69</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div data-panel="rec" hidden>
+<div style="overflow-x: auto; margin-top: 14px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Method</th><th>Val MAE ↓</th><th>Val RMSE ↓</th><th>Test MAE ↓</th><th>Test RMSE ↓</th></tr></thead>
+<tbody>
+<tr><td>Mean</td><td>14.28</td><td>27.75</td><td>13.75</td><td>25.91</td></tr>
+<tr><td>ZSC<small>ResNet-50</small></td><td>14.84</td><td>31.30</td><td>14.93</td><td>29.72</td></tr>
+<tr><td>ZSC<small>Swin-T</small></td><td>12.96</td><td>26.74</td><td>13.00</td><td>29.07</td></tr>
+<tr><td>CountTX</td><td>11.88</td><td>27.04</td><td>11.84</td><td>25.62</td></tr>
+<tr><td>GroundingDINO<small>Swin-T</small></td><td>9.03</td><td>21.98</td><td>8.88</td><td>21.95</td></tr>
+<tr><td>GroundingREC<small>Swin-T</small></td><td>6.80</td><td>18.13</td><td>6.50</td><td>19.79</td></tr>
+<tr><td>CAD-GD<small>Swin-T</small></td><td>5.43</td><td>15.01</td><td>5.29</td><td>17.08</td></tr>
+<tr><td>CAD-GD<small>Swin-B</small></td><td><b>4.23</b></td><td><b>13.14</b></td><td><b>4.34</b></td><td><b>12.93</b></td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">MambaCount (ours)</td><td>5.28</td><td>16.26</td><td>5.42</td><td>17.18</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div data-panel="carpk" hidden>
+<div style="overflow-x: auto; margin-top: 14px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Method</th><th>MAE ↓</th><th>RMSE ↓</th></tr></thead>
+<tbody>
+<tr><td>CLIP-Count</td><td>11.96</td><td>16.61</td></tr>
+<tr><td>CountTX</td><td>6.13</td><td>10.87</td></tr>
+<tr><td>VLCounter</td><td>6.46</td><td>8.68</td></tr>
+<tr><td>CountGD</td><td><b>3.83</b></td><td><b>5.41</b></td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">MambaCount (ours)</td><td>4.31</td><td>7.42</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p style="margin-top: 14px; max-width: 84ch; font: 400 14px/1.6 Geist, system-ui, sans-serif; color: #68658c">Best score per column in bold. FSC-147 rows list each method’s type and backbone. † CountGD without Adaptive Crop. REC-8K has 8,011 images, 286,621 point annotations and 7,122 image and expression pairs. CARPK has 1,448 drone images with 89,777 cars, of which 459 images form the test split.</p>
+</div>
+<figure style="margin-top: 36px"><div><div role="group" aria-label="Example" data-tabs style="display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 26px; background: #f5f2fb"><button type="button" class="tab" data-tab="q1" aria-pressed="true" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Bottle caps</button><button type="button" class="tab" data-tab="q2" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Birds</button><button type="button" class="tab" data-tab="q3" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Grapes</button><button type="button" class="tab" data-tab="q4" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Shirts</button><button type="button" class="tab" data-tab="q5" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Birds, dense</button></div><div data-panel="q1" style="margin-top: 14px"><div class="cmp" style="aspect-ratio: 697 / 600; max-width: 500px"><img src="assets/qual-1-gt.webp" alt="Ground truth for the prompt bottle caps: green points on bottle caps."><img class="cmp-top" src="assets/qual-1-pred.webp" alt="Prediction for the same image: red points on bottle caps."><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Reveal prediction over ground truth"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">Prediction</span><span class="cmp-tag" style="right: 12px">Ground truth</span></div></div><div data-panel="q2" hidden style="margin-top: 14px"><div class="cmp" style="aspect-ratio: 749 / 600; max-width: 537px"><img src="assets/qual-2-gt.webp" alt="Ground truth for the prompt birds: green points on birds on wires." loading="lazy"><img class="cmp-top" src="assets/qual-2-pred.webp" alt="Prediction for the same image: red points on birds on wires." loading="lazy"><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Reveal prediction over ground truth"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">Prediction</span><span class="cmp-tag" style="right: 12px">Ground truth</span></div></div><div data-panel="q3" hidden style="margin-top: 14px"><div class="cmp" style="aspect-ratio: 849 / 600; max-width: 608px"><img src="assets/qual-3-gt.webp" alt="Ground truth for the prompt grapes: green points on a bunch of grapes." loading="lazy"><img class="cmp-top" src="assets/qual-3-pred.webp" alt="Prediction for the same image: red points on a bunch of grapes." loading="lazy"><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Reveal prediction over ground truth"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">Prediction</span><span class="cmp-tag" style="right: 12px">Ground truth</span></div></div><div data-panel="q4" hidden style="margin-top: 14px"><div class="cmp" style="aspect-ratio: 900 / 515; max-width: 751px"><img src="assets/qual-4-gt.webp" alt="Ground truth for the prompt shirts: green points on shelves of folded shirts." loading="lazy"><img class="cmp-top" src="assets/qual-4-pred.webp" alt="Prediction for the same image: red points on shelves of folded shirts." loading="lazy"><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Reveal prediction over ground truth"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">Prediction</span><span class="cmp-tag" style="right: 12px">Ground truth</span></div></div><div data-panel="q5" hidden style="margin-top: 14px"><div class="cmp" style="aspect-ratio: 900 / 547; max-width: 707px"><img src="assets/qual-5-gt.webp" alt="Ground truth for the prompt birds, dense: green points on a dense flock of birds." loading="lazy"><img class="cmp-top" src="assets/qual-5-pred.webp" alt="Prediction for the same image: red points on a dense flock of birds." loading="lazy"><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Reveal prediction over ground truth"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">Prediction</span><span class="cmp-tag" style="right: 12px">Ground truth</span></div></div></div><figcaption style="margin-top: 14px; max-width: 84ch; font: 400 14px/1.6 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">Predictions on FSC-147.</b> Green points are the ground truth and red points are MambaCount’s predictions. The counts are printed in each image. Drag the handle to compare.</figcaption></figure>
+</section>
+
+<section id="efficiency" style="padding-top: 64px">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Efficiency</p>
+<h2 style="margin-top: 14px; max-width: 720px; font: 400 clamp(2.15rem, 1.5rem + 2.1vw, 3.25rem)/1.03 Instrument Serif, Georgia, serif; letter-spacing: -.016em; text-wrap: balance">Cost that follows the token count</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; align-items: flex-start; margin-top: 20px">
+<div style="flex: 999 1 520px; max-width: 700px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 1.19rem; line-height: 1.62; text-wrap: pretty">At 1024×1024, two layers of the MN-SSD branch need 31.35 G FLOPs. A two-layer Transformer encoder needs 60.17 G.</p>
+<p style="color: #3b3961; text-wrap: pretty">From 1,200 to 2,500 tokens, MN-SSD has the lowest FLOPs of the three operators. The six-layer deformable decoder with 900 queries stays nearly flat, costs 24.40 G even at 320×320, and is faster on a GPU from 800×800 upward. This comparison covers the global mixing operator only. It leaves out the SSW branch, the STS gate and the FFN, and it is not layer-matched. SSW and STS are also linear in the number of tokens. The complete model is measured in the cost panel at the top of the page.</p>
+</div>
+<aside style="flex: 1 1 220px; max-width: 264px; padding-top: 4px; font: 400 13.5px/1.55 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">Setup</b> Operators measured alone on synthetic inputs at d = 512 with 8 heads. Parameters are 6.30 M for the Transformer encoder, 23.72 M for the six-layer deformable decoder and 7.51 M for MN-SSD.</aside>
+</div>
+<figure style="margin-top: 36px">
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 14px; font: 500 13px/1.3 Geist, system-ui, sans-serif; color: #3b3961">
+<span style="display: inline-flex; align-items: center; gap: 8px"><i style="display: inline-block; width: 16px; height: 3px; border-radius: 2px; background: #6b2db3"></i>MN-SSD branch, 2 layers (ours)</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><i style="display: inline-block; width: 16px; height: 3px; border-radius: 2px; background: #028a80"></i>Deformable decoder, 6 layers</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><i style="display: inline-block; width: 16px; height: 0; border-top: 2px dashed #6b7382"></i>Transformer encoder, 2 layers</span>
+</div>
+<div style="overflow-x: auto">
+<svg id="ch-svg" viewBox="0 0 1000 430" role="img" aria-label="Line chart of FLOPs against token count for three blocks at five input resolutions. The Transformer encoder rises from 2.85 to 60.17 G, the deformable decoder from 24.40 to 30.22 G, and the MN-SSD branch from 3.06 to 31.35 G." style="display: block; width: 100%; min-width: 620px; height: auto; font: 500 11.5px Geist Mono, ui-monospace, monospace">
+<g stroke="#e5e0f0" stroke-width="1"><line x1="70" y1="256.9" x2="800" y2="256.9"/><line x1="70" y1="153.8" x2="800" y2="153.8"/><line x1="70" y1="50.6" x2="800" y2="50.6"/></g>
+<line x1="70" y1="360" x2="800" y2="360" stroke="#cfc8e2" stroke-width="1"/>
+<g fill="#68658c" text-anchor="end"><text x="58" y="364">0</text><text x="58" y="261">20</text><text x="58" y="158">40</text><text x="58" y="55">60</text></g>
+<text x="70" y="24" fill="#3b3961" style="font: 600 13px Geist, system-ui, sans-serif">FLOPs (G)</text>
+<g fill="#68658c" text-anchor="middle"><text x="140.9" y="382">320×320</text><text x="282.7" y="382">480×640</text><text x="353.6" y="382">640×640</text><text x="513.2" y="382">800×800</text><text x="796.1" y="382">1024×1024</text><text x="140.9" y="398">400</text><text x="282.7" y="398">1,200</text><text x="353.6" y="398">1,600</text><text x="513.2" y="398">2,500</text><text x="796.1" y="398">4,096</text></g>
+<text x="435" y="424" fill="#3b3961" text-anchor="middle" style="font: 600 13px Geist, system-ui, sans-serif">Input resolution and token count</text>
+<defs><clipPath id="ch-reveal"><rect x="0" y="0" width="1000" height="430"><animate id="ch-anim" attributeName="width" from="0" to="1000" dur="1.8s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .2 1"/></rect></clipPath></defs>
+<g clip-path="url(#ch-reveal)">
+<polyline points="140.9,345.3 282.7,305.8 353.6,281.0 513.2,212.8 796.1,49.7" fill="none" stroke="#6b7382" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.9,234.2 282.7,227.7 353.6,224.4 513.2,217.1 796.1,204.2" fill="none" stroke="#028a80" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.9,344.2 282.7,312.7 353.6,296.8 513.2,261.3 796.1,198.4" fill="none" stroke="#6b2db3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#ffffff" stroke="#6b7382" stroke-width="2"><circle cx="140.9" cy="345.3" r="3.5"/><circle cx="282.7" cy="305.8" r="3.5"/><circle cx="353.6" cy="281" r="3.5"/><circle cx="513.2" cy="212.8" r="3.5"/><circle cx="796.1" cy="49.7" r="3.5"/></g>
+<g fill="#028a80" stroke="#ffffff" stroke-width="2"><circle cx="140.9" cy="234.2" r="4.5"/><circle cx="282.7" cy="227.7" r="4.5"/><circle cx="353.6" cy="224.4" r="4.5"/><circle cx="513.2" cy="217.1" r="4.5"/><circle cx="796.1" cy="204.2" r="4.5"/></g>
+<g fill="#6b2db3" stroke="#ffffff" stroke-width="2"><circle cx="140.9" cy="344.2" r="5"/><circle cx="282.7" cy="312.7" r="5"/><circle cx="353.6" cy="296.8" r="5"/><circle cx="513.2" cy="261.3" r="5"/><circle cx="796.1" cy="198.4" r="5"/></g>
+<text x="812" y="54" fill="#3b3961">Transformer 60.17</text>
+<text x="812" y="190" fill="#4b1d8f" style="font-weight: 600">MN-SSD 31.35</text>
+<text x="812" y="218" fill="#026b63">Deformable 30.22</text>
+</g>
+</svg>
+</div>
+<figcaption style="margin-top: 14px; max-width: 84ch; font: 400 14px/1.6 Geist, system-ui, sans-serif; color: #68658c">FLOPs of each global mixing operator alone at five input resolutions. The horizontal axis is linear in the number of tokens.</figcaption>
+</figure>
+</section>
+
+<section id="ablations" style="padding-top: 64px">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Ablations</p>
+<h2 style="margin-top: 14px; max-width: 720px; font: 400 clamp(2.15rem, 1.5rem + 2.1vw, 3.25rem)/1.03 Instrument Serif, Georgia, serif; letter-spacing: -.016em; text-wrap: balance">What each part contributes</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; align-items: flex-start; margin-top: 20px">
+<p style="flex: 999 1 520px; max-width: 700px; min-width: 0; color: #3b3961; text-wrap: pretty">The baseline is the YOLOE backbone with the point-prediction framework and neither module. At 30.55 test MAE it sits at the level of real-time detectors. Either module alone brings the error to about 16.1, and both together reach 12.23. Inside the block, neither branch alone goes below 14.61. Inserted into CountTX, MGP lowers test MAE from 16.28 to 15.31, while Soft Exemplar leaves it at 16.29.</p>
+<aside style="flex: 1 1 220px; max-width: 264px; padding-top: 4px; font: 400 13.5px/1.55 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">FSC-147</b> All tables report validation and test scores on FSC-147. Every row is a single run with seed 42, so small margins should not be over-read.</aside>
+</div>
+<div style="margin-top: 36px">
+<div role="group" aria-label="Ablation" data-tabs style="display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 26px; background: #f5f2fb">
+<button type="button" class="tab" data-tab="parts" aria-pressed="true" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Components</button>
+<button type="button" class="tab" data-tab="spatial" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Inside S⁴D</button>
+<button type="button" class="tab" data-tab="fusion" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Decoder block</button>
+<button type="button" class="tab" data-tab="topk" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Prototype selection</button>
+<button type="button" class="tab" data-tab="se" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">MGP in CountTX</button>
+</div>
+<div data-panel="parts">
+<div style="overflow-x: auto; margin-top: 14px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Configuration</th><th>Val MAE ↓</th><th>Val RMSE ↓</th><th>Test MAE ↓</th><th>Test RMSE ↓</th></tr></thead>
+<tbody>
+<tr><td>Baseline<small>YOLOE + point head</small></td><td>30.25</td><td>87.63</td><td>30.55</td><td>109.08</td></tr>
+<tr><td>Baseline + S<sup>4</sup>D</td><td>14.66</td><td>56.41</td><td>16.09</td><td>110.84</td></tr>
+<tr><td>Baseline + MGP</td><td>13.51</td><td>55.46</td><td>16.10</td><td>115.85</td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">S<sup>4</sup>D + MGP (full)</td><td><b>13.22</b></td><td><b>53.62</b></td><td><b>12.23</b></td><td><b>105.69</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div data-panel="spatial" hidden>
+<div style="overflow-x: auto; margin-top: 14px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Spatial module</th><th>Val MAE ↓</th><th>Val RMSE ↓</th><th>Test MAE ↓</th><th>Test RMSE ↓</th></tr></thead>
+<tbody>
+<tr><td>SSD<small>causal</small></td><td>14.27</td><td>60.68</td><td>14.82</td><td>112.48</td></tr>
+<tr><td>MN-SSD<small>global only</small></td><td>13.42</td><td>61.84</td><td>14.61</td><td>112.04</td></tr>
+<tr><td>SSW<small>local only</small></td><td>13.79</td><td>58.08</td><td>15.96</td><td>127.65</td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">S<sup>4</sup>D<small>gated</small></td><td><b>13.22</b></td><td><b>53.62</b></td><td><b>12.23</b></td><td><b>105.69</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div data-panel="fusion" hidden>
+<div style="overflow-x: auto; margin-top: 14px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Decoder block</th><th>Val MAE ↓</th><th>Val RMSE ↓</th><th>Test MAE ↓</th><th>Test RMSE ↓</th></tr></thead>
+<tbody>
+<tr><td>Transformer</td><td>13.92</td><td>60.35</td><td>15.72</td><td>125.57</td></tr>
+<tr><td>Mamba</td><td>13.50</td><td>55.86</td><td>15.69</td><td>116.83</td></tr>
+<tr><td>MambaOut</td><td>13.85</td><td>56.91</td><td>14.56</td><td>108.94</td></tr>
+<tr><td>MLLA</td><td>14.12</td><td>57.26</td><td>16.87</td><td>134.68</td></tr>
+<tr><td>VSSD</td><td>13.91</td><td>56.08</td><td>13.32</td><td>107.08</td></tr>
+<tr><td>GLA</td><td><b>13.03</b></td><td><b>51.51</b></td><td>14.91</td><td>113.75</td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">S<sup>4</sup>D (ours)</td><td>13.22</td><td>53.62</td><td><b>12.23</b></td><td><b>105.69</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div data-panel="topk" hidden>
+<div style="overflow-x: auto; margin-top: 14px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Prompt setting</th><th>Val MAE ↓</th><th>Val RMSE ↓</th><th>Test MAE ↓</th><th>Test RMSE ↓</th></tr></thead>
+<tbody>
+<tr><td>Text only</td><td>13.61</td><td>56.45</td><td>13.36</td><td>107.10</td></tr>
+<tr><td>All-16</td><td>14.19</td><td>53.89</td><td>13.16</td><td>113.69</td></tr>
+<tr><td>All-32</td><td>13.76</td><td>54.76</td><td>13.70</td><td>113.70</td></tr>
+<tr><td>Top-K = 4</td><td><b>13.18</b></td><td>53.58</td><td>12.68</td><td><b>105.05</b></td></tr>
+<tr><td>Top-K = 8</td><td>13.60</td><td>54.32</td><td>13.71</td><td>116.29</td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">Top-K = 16<small>default</small></td><td>13.22</td><td>53.62</td><td><b>12.23</b></td><td>105.69</td></tr>
+<tr><td>Top-K = 32</td><td>13.48</td><td>57.21</td><td>13.62</td><td>112.92</td></tr>
+<tr><td>Top-K = 16, without text</td><td>13.46</td><td><b>53.53</b></td><td>13.59</td><td>108.42</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div data-panel="se" hidden>
+<div style="overflow-x: auto; margin-top: 14px; border-top: 1px solid #cfc8e2">
+<table>
+<thead><tr><th>Configuration</th><th>Val MAE ↓</th><th>Val RMSE ↓</th><th>Test MAE ↓</th><th>Test RMSE ↓</th></tr></thead>
+<tbody>
+<tr><td>CountTX</td><td>17.33</td><td>61.58</td><td>16.28</td><td>106.41</td></tr>
+<tr><td>CountTX + Soft Exemplar</td><td>17.02</td><td>62.98</td><td>16.29</td><td>106.02</td></tr>
+<tr style="background: #f1eafa"><td style="color: #4b1d8f; font-weight: 600">CountTX + MGP</td><td><b>16.13</b></td><td><b>58.62</b></td><td><b>15.31</b></td><td><b>104.95</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p style="margin-top: 14px; max-width: 84ch; font: 400 14px/1.6 Geist, system-ui, sans-serif; color: #68658c">Best score per column in bold. The highlighted row is the configuration used in MambaCount. The prototype-selection table is from the supplement.</p>
+</div>
+</section>
+
+<section id="analysis" style="padding-top: 64px">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Visualization</p>
+<h2 style="margin-top: 14px; max-width: 720px; font: 400 clamp(2.15rem, 1.5rem + 2.1vw, 3.25rem)/1.03 Instrument Serif, Georgia, serif; letter-spacing: -.016em; text-wrap: balance">What the prototypes and the gate pick up</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; align-items: flex-start; margin-top: 20px">
+<p style="flex: 999 1 520px; max-width: 700px; min-width: 0; color: #3b3961; text-wrap: pretty">Three views from the supplement show what the two modules respond to: the locations MGP selects at each scale, where the STS gate prefers the local branch, and how S<sup>4</sup>D changes the entropy of spatial responses. Each view is interactive.</p>
+<aside style="flex: 1 1 220px; max-width: 264px; padding-top: 4px; font: 400 13.5px/1.55 Geist, system-ui, sans-serif; color: #68658c"><b style="font-weight: 600; color: #3b3961">Source</b> All figures in this section come from Sec. E of the technical supplement.</aside>
+</div>
+<div class="viz"><div class="viz-row"><div style="min-width: 0"><p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Supplement Fig. A1a</p><h3 style="margin-top: 12px; font: 400 clamp(1.6rem, 1.3rem + 1vw, 2.1rem)/1.1 Instrument Serif, Georgia, serif; letter-spacing: -.012em; text-wrap: balance">Prototypes separate by scale</h3><p style="margin-top: 14px; font-size: 16px; line-height: 1.68; color: #3b3961; text-wrap: pretty">At each of three feature levels, MGP keeps the 16 locations most similar to the text. Fine-scale prototypes land on small and dense instances, and coarser ones capture larger structures. In the t-SNE plots the three scales form separate clusters.</p><ul aria-label="Legend" style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 0; padding: 0; list-style: none; font: 500 13px/1.3 Geist, system-ui, sans-serif; color: #3b3961"><li style="display: inline-flex; align-items: center; gap: 7px"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#e0524d" stroke="#fff" stroke-width="1"/></svg>P3 · H/8</li><li style="display: inline-flex; align-items: center; gap: 7px"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 1.5 L13 12.5 L1 12.5 Z" fill="#2fb052" stroke="#fff" stroke-width="1"/></svg>P4 · H/16</li><li style="display: inline-flex; align-items: center; gap: 7px"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 .8 L8.8 5.1 L13.4 5.5 L9.9 8.5 L11 13 L7 10.6 L3 13 L4.1 8.5 L.6 5.5 L5.2 5.1 Z" fill="#3b78d8" stroke="#fff" stroke-width=".8"/></svg>P5 · H/32</li><li style="display: inline-flex; align-items: center; gap: 7px"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 .8 L8.8 5.1 L13.4 5.5 L9.9 8.5 L11 13 L7 10.6 L3 13 L4.1 8.5 L.6 5.5 L5.2 5.1 Z" fill="#f2a53a" stroke="#3b3961" stroke-width=".8"/></svg>Text encoding</li></ul></div><div style="min-width: 0"><div role="group" aria-label="Example image" data-tabs style="display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 26px; background: #f5f2fb"><button type="button" class="tab" data-tab="p1" aria-pressed="true" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Strawberries</button><button type="button" class="tab" data-tab="p2" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Apples</button><button type="button" class="tab" data-tab="p3" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Basket</button></div><div data-panel="p1"><div class="viz-pair"><div class="cmp" style="aspect-ratio: 858 / 642"><img src="assets/proto-1-input.webp" alt="Input photo: a bowl of strawberries."><img class="cmp-top" src="assets/proto-1-sel.webp" alt="The same photo with the 16 selected locations per scale marked: red circles for P3, green triangles for P4, blue stars for P5."><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the two images"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">Selected</span><span class="cmp-tag" style="right: 12px">Input</span></div><div class="viz-card"><img src="assets/proto-1-tsne.webp" width="793" height="672" alt="t-SNE plot of the selected prototypes for this image. The P3, P4 and P5 prototypes form three separate clusters, with the text encoding between them."></div></div></div><div data-panel="p2" hidden><div class="viz-pair"><div class="cmp" style="aspect-ratio: 858 / 642"><img src="assets/proto-2-input.webp" alt="Input photo: a pile of apples." loading="lazy"><img class="cmp-top" src="assets/proto-2-sel.webp" alt="The same photo with the 16 selected locations per scale marked: red circles for P3, green triangles for P4, blue stars for P5." loading="lazy"><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the two images"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">Selected</span><span class="cmp-tag" style="right: 12px">Input</span></div><div class="viz-card"><img src="assets/proto-2-tsne.webp" width="793" height="676" loading="lazy" alt="t-SNE plot of the selected prototypes for this image. The P3, P4 and P5 prototypes form three separate clusters, with the text encoding between them."></div></div></div><div data-panel="p3" hidden><div class="viz-pair"><div class="cmp" style="aspect-ratio: 858 / 644"><img src="assets/proto-3-input.webp" alt="Input photo: a basket of apples on grass." loading="lazy"><img class="cmp-top" src="assets/proto-3-sel.webp" alt="The same photo with the 16 selected locations per scale marked: red circles for P3, green triangles for P4, blue stars for P5." loading="lazy"><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the two images"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">Selected</span><span class="cmp-tag" style="right: 12px">Input</span></div><div class="viz-card"><img src="assets/proto-3-tsne.webp" width="793" height="678" loading="lazy" alt="t-SNE plot of the selected prototypes for this image. The P3, P4 and P5 prototypes form three separate clusters, with the text encoding between them."></div></div></div></div></div><div class="viz-row"><div style="min-width: 0"><p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Supplement Fig. A1b</p><h3 style="margin-top: 12px; font: 400 clamp(1.6rem, 1.3rem + 1vw, 2.1rem)/1.1 Instrument Serif, Georgia, serif; letter-spacing: -.012em; text-wrap: balance">The gate follows object detail</h3><p style="margin-top: 14px; font-size: 16px; line-height: 1.68; color: #3b3961; text-wrap: pretty">STS gates more strongly toward SSW, the local branch, where object detail is concentrated, and toward MN-SSD, the global branch, over broader areas. The gate is soft: both branches are always evaluated and only reweighted.</p><div aria-hidden="true" style="display: flex; align-items: center; gap: 10px; margin-top: 16px; font: 500 12px/1 Geist Mono, ui-monospace, monospace; color: #68658c"><span>MN-SSD</span><i style="display: block; flex: 0 1 180px; height: 10px; border-radius: 5px; background: linear-gradient(to right, #a50026, #f46d43, #fee090, #e0f3f8, #74add1, #313695)"></i><span>SSW</span></div></div><div style="min-width: 0"><div role="group" aria-label="Example image" data-tabs style="display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 26px; background: #f5f2fb"><button type="button" class="tab" data-tab="g1" aria-pressed="true" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Berries</button><button type="button" class="tab" data-tab="g2" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Market stall</button></div><div data-panel="g1"><div class="blend" style="margin-top: 14px; aspect-ratio: 855 / 733"><img src="assets/gate-1-input.webp" alt="Input photo: a plate with strawberries and blueberries."><img class="blend-top" src="assets/gate-1-map.webp" alt="STS gate map laid over the photo. The region with the objects is dark blue, where the gate favours SSW."></div><div class="blend-ctl"><label for="blend-1">Gate map opacity</label><input type="range" id="blend-1" min="0" max="100" value="60"></div></div><div data-panel="g2" hidden><div class="blend" style="margin-top: 14px; aspect-ratio: 848 / 537"><img src="assets/gate-2-input.webp" alt="Input photo: rows of apples on a market table." loading="lazy"><img class="blend-top" src="assets/gate-2-map.webp" alt="STS gate map laid over the photo. The region with the objects is dark blue, where the gate favours SSW." loading="lazy"></div><div class="blend-ctl"><label for="blend-2">Gate map opacity</label><input type="range" id="blend-2" min="0" max="100" value="60"></div></div></div></div><div class="viz-row"><div style="min-width: 0"><p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Supplement Fig. A3 · Table A4</p><h3 style="margin-top: 12px; font: 400 clamp(1.6rem, 1.3rem + 1vw, 2.1rem)/1.1 Instrument Serif, Georgia, serif; letter-spacing: -.012em; text-wrap: balance">Entropy is redistributed, not just lowered</h3><p style="margin-top: 14px; font-size: 16px; line-height: 1.68; color: #3b3961; text-wrap: pretty">For each token, the paper measures the Shannon entropy of its spatial response over all other locations. SSD leaves every location similarly diffuse. With S<sup>4</sup>D the map varies across space, sharper on objects and suppressed on background. The paper reports this as a correlate of the accuracy gain, not as its cause.</p><div role="list" aria-label="Entropy statistics on FSC-147 validation" style="display: grid; gap: 0; margin-top: 18px"><div role="listitem" style="padding: 14px 0; border-top: 1px solid #e5e0f0"><p style="font: 400 2rem/1 Instrument Serif, Georgia, serif; letter-spacing: -.02em">0.0100 → 0.1081</p><p style="margin-top: 6px; font: 500 13px/1.4 Geist, system-ui, sans-serif; color: #68658c">Spatial entropy variance, SSD to S<sup>4</sup>D</p></div><div role="listitem" style="padding: 14px 0; border-top: 1px solid #e5e0f0"><p style="font: 400 2rem/1 Instrument Serif, Georgia, serif; letter-spacing: -.02em">5.394 → 5.105<small style="margin-left: 6px; font: 500 13px/1 Geist Mono, ui-monospace, monospace; letter-spacing: 0; color: #68658c">nats</small></p><p style="margin-top: 6px; font: 500 13px/1.4 Geist, system-ui, sans-serif; color: #68658c">Mean token entropy, SSD to S<sup>4</sup>D</p></div></div></div><div style="min-width: 0"><div role="group" aria-label="Example image" data-tabs style="display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 26px; background: #f5f2fb"><button type="button" class="tab" data-tab="e1" aria-pressed="true" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Strawberries</button><button type="button" class="tab" data-tab="e2" aria-pressed="false" style="min-height: 44px; border: 0; border-radius: 999px; padding: 0 16px; font: 500 14px/1 Geist, system-ui, sans-serif">Cashews</button></div><div data-panel="e1"><div style="display: flex; gap: 10px; align-items: stretch; margin-top: 14px"><div class="cmp" style="aspect-ratio: 900 / 516; flex: 1 1 auto; min-width: 0"><img src="assets/ent-1-ssd.webp" alt="Spatial entropy map with SSD for rows of strawberries: almost uniformly red, mean 6.069."><img class="cmp-top" src="assets/ent-1-s4d.webp" alt="Spatial entropy map with the S4D block for the same image: varied across space, mean 5.909."><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the two images"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">S⁴D · mean 5.909</span><span class="cmp-tag" style="right: 12px">SSD · mean 6.069</span></div><img src="assets/ent-1-scale.webp" alt="Colour scale of the entropy maps, in nats." width="120" height="860" style="flex: 0 0 auto; width: auto; height: auto; max-height: 100%; align-self: stretch; object-fit: contain; max-width: 46px"></div><div class="viz-pair" style="grid-template-columns: minmax(0, .62fr) minmax(0, 1fr)"><div class="viz-card"><img src="assets/ent-1-input.webp" width="700" height="401" alt="Input photo: rows of strawberries."></div><div class="viz-card"><img src="assets/ent-1-hist.webp" width="1100" height="678" alt="Histogram of token-level entropy. The SSD distribution is a narrow peak at high entropy, and the S4D distribution is wider and shifted lower."></div></div></div><div data-panel="e2" hidden><div style="display: flex; gap: 10px; align-items: stretch; margin-top: 14px"><div class="cmp" style="aspect-ratio: 900 / 599; flex: 1 1 auto; min-width: 0"><img src="assets/ent-2-ssd.webp" alt="Spatial entropy map with SSD for a bowl of cashews: almost uniformly red, mean 5.630." loading="lazy"><img class="cmp-top" src="assets/ent-2-s4d.webp" alt="Spatial entropy map with the S4D block for the same image: varied across space, mean 5.096." loading="lazy"><i class="cmp-line"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the two images"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L2.5 8 L6 12 M10 4 L13.5 8 L10 12"/></svg></span><span class="cmp-tag" style="left: 12px">S⁴D · mean 5.096</span><span class="cmp-tag" style="right: 12px">SSD · mean 5.630</span></div><img src="assets/ent-2-scale.webp" alt="Colour scale of the entropy maps, in nats." width="120" height="821" loading="lazy" style="flex: 0 0 auto; width: auto; height: auto; max-height: 100%; align-self: stretch; object-fit: contain; max-width: 46px"></div><div class="viz-pair" style="grid-template-columns: minmax(0, .62fr) minmax(0, 1fr)"><div class="viz-card"><img src="assets/ent-2-input.webp" width="700" height="467" loading="lazy" alt="Input photo: a bowl of cashews."></div><div class="viz-card"><img src="assets/ent-2-hist.webp" width="1100" height="678" loading="lazy" alt="Histogram of token-level entropy. The SSD distribution is a narrow peak at high entropy, and the S4D distribution is wider and shifted lower."></div></div></div></div></div></div>
+</section>
+
+<section id="cite" style="padding-top: 64px">
+<p style="font: 500 12px/1.3 Geist Mono, ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #68658c">Citation</p>
+<h2 style="margin-top: 14px; font: 400 clamp(2.15rem, 1.5rem + 2.1vw, 3.25rem)/1.03 Instrument Serif, Georgia, serif; letter-spacing: -.016em">BibTeX</h2>
+<div style="position: relative; margin-top: 24px; border-radius: 16px; background: #f5f2fb">
+<button type="button" data-copy style="position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #cfc8e2; background: #ffffff; color: #12143c; font: 500 13px/1 Geist, system-ui, sans-serif">Copy</button>
+<pre style="overflow-x: auto; padding: 60px 22px 22px; font: 400 13.5px/1.65 Geist Mono, ui-monospace, monospace; color: #12143c">@inproceedings{ma2027mambacount,
+  title     = {MambaCount: Beyond Fast Detection in Text-Guided
+               Open-Vocabulary Object Counting},
+  author    = {Ma, Hao-Yuan and Qiang, Minjie and Zhang, Li and Gao, Jie},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  note      = {arXiv:2606.17650}
+}</pre>
+</div>
+<p style="margin-top: 28px; max-width: 700px; color: #3b3961; text-wrap: pretty">MambaCount is built on RT-Counter. If you use this work, please cite it as well. <a href="https://arxiv.org/abs/2606.17561">RT-Counter paper</a> · <a href="https://github.com/Jason-Mar1/RT-Counter">RT-Counter code</a></p>
+<div style="position: relative; margin-top: 16px; border-radius: 16px; background: #f5f2fb">
+<button type="button" data-copy style="position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #cfc8e2; background: #ffffff; color: #12143c; font: 500 13px/1 Geist, system-ui, sans-serif">Copy</button>
+<pre style="overflow-x: auto; padding: 60px 22px 22px; font: 400 13.5px/1.65 Geist Mono, ui-monospace, monospace; color: #12143c">@article{ma2026rtcounter,
+  title   = {RT-Counter: Real-Time Text-Guided Open-Vocabulary Object Counting},
+  author  = {Ma, Hao-Yuan and Zhang, Li and Zhu, Zhiwei and Gao, Jie},
+  journal = {arXiv preprint arXiv:2606.17561},
+  year    = {2026}
+}</pre>
+</div>
+</section>
+</article>
+</main>
+
+<footer style="margin-top: 72px; border-top: 1px solid #e5e0f0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px 16px 40px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; font: 400 13px/1.5 Geist, system-ui, sans-serif; color: #68658c">
+<span><span style="font: 400 22px/1 Instrument Serif, Georgia, serif; color: #12143c">Mamba<i style="color: #6b2db3">Count</i></span>&nbsp;&nbsp;AAAI 2027 · Soochow University</span>
+<a href="https://arxiv.org/abs/2606.17650">Read the paper on arXiv</a>
+</div>
+</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* tabs */
+  document.querySelectorAll('[data-tabs]').forEach(function (group) {
+    var scope = group.parentElement;
+    group.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-tab]');
+      if (!b) return;
+      group.querySelectorAll('button[data-tab]').forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      scope.querySelectorAll('[data-panel]').forEach(function (p) {
+        p.hidden = p.getAttribute('data-panel') !== b.getAttribute('data-tab');
+      });
+    });
+  });
+
+  /* compare sliders and opacity controls. Each plays a short sweep the first time it is seen,
+     unless the reader has already moved it. */
+  (function () {
+    function tween(ms, fn, done) {
+      var t0 = null;
+      (function step(t) { if (t0 === null) t0 = t; var u = Math.min(1, (t - t0) / ms); fn(u); if (u < 1) requestAnimationFrame(step); else if (done) done(); })(performance.now());
+    }
+    var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting && en.target._intro) { en.target._intro(); en.target._intro = null; seen.unobserve(en.target); } });
+    }, { threshold: 0.55 }) : null;
+    Array.prototype.forEach.call(document.querySelectorAll('.cmp'), function (box) {
+      var range = box.querySelector('input[type="range"]'), touched = false;
+      if (!range) return;
+      var set = function (v) { box.style.setProperty('--x', v + '%'); };
+      range.addEventListener('input', function () { touched = true; set(range.value); });
+      if (still || !seen) return;
+      box._intro = function () {
+        tween(2400, function (u) {
+          if (touched) return;
+          var v = 50 + 36 * Math.sin(u * Math.PI * 2) * (1 - 0.15 * u);
+          range.value = v; set(v.toFixed(1));
+        }, function () { if (!touched) { range.value = 50; set(50); } });
+      };
+      seen.observe(box);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.blend'), function (box) {
+      var range = box.parentElement.querySelector('.blend-ctl input'), touched = false;
+      if (!range) return;
+      range.addEventListener('input', function () { touched = true; box.style.setProperty('--o', range.value / 100); });
+      if (still || !seen) return;
+      box._intro = function () {
+        tween(1800, function (u) { if (touched) return; var v = 60 * (u * u * (3 - 2 * u)); range.value = v; box.style.setProperty('--o', (v / 100).toFixed(3)); });
+      };
+      seen.observe(box);
+    });
+  })();
+
+  /* copy BibTeX */
+  document.querySelectorAll('button[data-copy]').forEach(function (copy) {
+    copy.addEventListener('click', function () {
+      var pre = copy.parentElement.querySelector('pre');
+      var done = function () {
+        copy.textContent = 'Copied';
+        setTimeout(function () { copy.textContent = 'Copy'; }, 1600);
+      };
+      try { navigator.clipboard.writeText(pre.textContent).then(done, function () {}); } catch (err) {}
+    });
+  });
+
+  /* pipeline: four stages play in turn. Packets travel the arrows of the active stage,
+     and the paper figure for that stage moves through its views. */
+  (function () {
+    var fig = document.getElementById('pl');
+    var fx = document.getElementById('pl-fx');
+    var play = document.getElementById('pl-play');
+    var icon = document.getElementById('pl-icon');
+    if (!fig || !fx || !play) return;
+    var arr = function (root, q) { return Array.prototype.slice.call(root.querySelectorAll(q)); };
+    var chips = arr(fig, '[data-chip]'), parts = arr(fig, '[data-s]'), panels = arr(fig, '[data-stage-panel]');
+    var NS = 'http://www.w3.org/2000/svg';
+    var packs = arr(fig, '#pl-fx path[data-r]').map(function (p) {
+      var len = p.getTotalLength(), n = Math.max(1, Math.round(len / 110)), dots = [];
+      for (var j = 0; j < n; j++) {
+        var c = document.createElementNS(NS, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('fill', '#e9e0ff'); c.setAttribute('filter', 'url(#pl-glow)'); c.setAttribute('opacity', 0);
+        fx.appendChild(c); dots.push(c);
+      }
+      return { p: p, len: len, s: +p.getAttribute('data-r'), dots: dots };
+    });
+    var tours = panels.map(function (panel) {
+      var box = panel.querySelector('.tour');
+      return {
+        box: box, img: box.querySelector('img'), ar: parseFloat(box.getAttribute('data-ar')),
+        wipe: box.querySelector('.wipe'), top: box.querySelector('.wipe-top'), line: box.querySelector('.wipe-line'),
+        btns: arr(panel, '.shot'), cur: -1
+      };
+    });
+    var SHOT = 3200, stage = 1, elapsed = 0, lastT = null, playing = !still, visible = true;
+    function dur(k) { return tours[k - 1].btns.length * SHOT; }
+    function setWipe(tr, x) {
+      if (!tr.top) return;
+      var v = 'inset(0 ' + ((1 - x) * 100).toFixed(2) + '% 0 0)';
+      tr.top.style.clipPath = v; tr.top.style.webkitClipPath = v;
+      tr.line.style.left = (x * 100).toFixed(2) + '%';
+    }
+    function applyShot(k, i) {
+      var tr = tours[k - 1]; tr.cur = i;
+      tr.btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      var spec = tr.btns[i].getAttribute('data-shot');
+      if (spec === 'wipe') { tr.wipe.classList.add('on'); setWipe(tr, playing ? 0 : 1); return; }
+      if (tr.wipe) tr.wipe.classList.remove('on');
+      var r = spec.split(',').map(parseFloat);
+      var fw = tr.box.clientWidth, fh = tr.box.clientHeight;
+      if (!fw || !fh) return;
+      var ih = fw / tr.ar, pad = 12;
+      var s = Math.min((fw - 2 * pad) / (r[2] * fw), (fh - 2 * pad) / (r[3] * ih));
+      var tx = fw / 2 - s * (r[0] + r[2] / 2) * fw, ty = fh / 2 - s * (r[1] + r[3] / 2) * ih;
+      tr.img.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    }
+    function setStage(k) {
+      stage = k; elapsed = 0;
+      parts.forEach(function (el) {
+        var s = +el.getAttribute('data-s');
+        el.classList.toggle('is-on', s === k);
+        el.classList.toggle('is-off', s > k);
+      });
+      panels.forEach(function (p) { p.hidden = +p.getAttribute('data-stage-panel') !== k; });
+      chips.forEach(function (c) {
+        var n = +c.getAttribute('data-chip');
+        c.setAttribute('aria-current', n === k ? 'true' : 'false');
+        c.style.setProperty('--p', n < k ? 1 : 0);
+      });
+      packs.forEach(function (pk) { pk.dots.forEach(function (d) { d.setAttribute('opacity', 0); }); });
+      applyShot(k, 0);
+    }
+    function setPlaying(on) {
+      playing = on;
+      play.setAttribute('aria-label', on ? 'Pause' : 'Play');
+      icon.setAttribute('d', on ? 'M3 2h3v10H3zM8 2h3v10H8z' : 'M3 1.5l9 5.5-9 5.5z');
+    }
+    function frame(t) {
+      if (lastT === null) lastT = t;
+      var dt = Math.min(100, t - lastT); lastT = t;
+      if (playing && visible) {
+        elapsed += dt;
+        if (elapsed >= dur(stage)) setStage(stage % 4 + 1);
+        var tr = tours[stage - 1], i = Math.min(tr.btns.length - 1, Math.floor(elapsed / SHOT));
+        if (i !== tr.cur) applyShot(stage, i);
+        if (tr.btns[i].getAttribute('data-shot') === 'wipe') {
+          var u = Math.max(0, Math.min(1, ((elapsed - i * SHOT) / SHOT - 0.12) / 0.62));
+          setWipe(tr, u * u * (3 - 2 * u));
+        }
+        chips[stage - 1].style.setProperty('--p', elapsed / dur(stage));
+        packs.forEach(function (pk) {
+          if (pk.s !== stage) return;
+          pk.dots.forEach(function (d, j) {
+            var u = ((elapsed * 0.12) / pk.len + j / pk.dots.length) % 1;
+            var pt = pk.p.getPointAtLength(u * pk.len);
+            d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y);
+            d.setAttribute('opacity', Math.min(1, 4 * Math.sin(u * Math.PI)));
+          });
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    chips.forEach(function (c) { c.addEventListener('click', function () { setStage(+c.getAttribute('data-chip')); }); });
+    tours.forEach(function (tr, ti) {
+      tr.btns.forEach(function (b, j) {
+        b.addEventListener('click', function () { if (stage !== ti + 1) return; elapsed = j * SHOT; applyShot(stage, j); });
+      });
+    });
+    play.addEventListener('click', function () { setPlaying(!playing); });
+    window.addEventListener('resize', function () { var tr = tours[stage - 1]; applyShot(stage, Math.max(0, tr.cur)); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (en) { visible = en.isIntersecting; }); }, { threshold: 0.15 }).observe(fig);
+    }
+    fig.classList.add('live');
+    setPlaying(playing); setStage(1);
+    requestAnimationFrame(frame);
+  })();
+
+  if (still) return;
+
+
+  /* hero in 3D (three.js): the token grid as columns. Local clusters rise as the sweep passes,
+     a point appears above each object, and the counter follows. Geometry is read from the SVG schematic,
+     which stays in place as the fallback when three.js or WebGL is not available. */
+  (function () {
+    var canvas = document.getElementById('mc-3d'), svg = document.getElementById('mc-svg'), out = document.getElementById('mc-n');
+    var T = window.THREE;
+    if (!canvas || !svg || !out || !T) return;
+    var stage = canvas.parentElement, renderer;
+    try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { return; }
+    var COLS = 28, ROWS = 20, N = COLS * ROWS, local = new Array(N), pts = [];
+    Array.prototype.forEach.call(svg.querySelectorAll('#mc-clip rect'), function (r) {
+      var c0 = Math.round(+r.getAttribute('x') / 20), n = Math.round(+r.getAttribute('width') / 20), row = Math.round(+r.getAttribute('y') / 20);
+      for (var c = c0; c < c0 + n; c++) local[row * COLS + c] = true;
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll('#mc-dots circle'), function (c) {
+      pts.push({ col: +c.getAttribute('cx') / 20 - 0.5, row: +c.getAttribute('cy') / 20 - 0.5 });
+    });
+    var X = function (col) { return col - (COLS - 1) / 2; }, Z = function (row) { return row - (ROWS - 1) / 2; };
+    var hgt = new Float32Array(N);
+    for (var i = 0; i < N; i++) {
+      if (!local[i]) { hgt[i] = 0.16; continue; }
+      var r0 = Math.floor(i / COLS), c0 = i % COLS, k = 0;
+      for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
+        var rr = r0 + dr, cc = c0 + dc;
+        if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && local[rr * COLS + cc]) k++;
+      }
+      hgt[i] = 0.55 + k * 0.075;
+    }
+    function topAt(col, row) { var c = Math.max(0, Math.min(COLS - 1, Math.round(col))), r = Math.max(0, Math.min(ROWS - 1, Math.round(row))); return hgt[r * COLS + c]; }
+
+    var scene = new T.Scene(); scene.fog = new T.Fog(0x110c30, 21, 40);
+    var cam = new T.PerspectiveCamera(31, 1, 0.1, 120);
+    scene.add(new T.AmbientLight(0xffffff, 0.62));
+    var sun = new T.DirectionalLight(0xffffff, 0.95); sun.position.set(-7, 14, 9); scene.add(sun);
+    var rim = new T.DirectionalLight(0xb79cf0, 0.5); rim.position.set(10, 6, -12); scene.add(rim);
+    var grid = new T.InstancedMesh(new T.BoxGeometry(0.8, 1, 0.8), new T.MeshStandardMaterial({ roughness: 0.58, metalness: 0.05 }), N);
+    var dots = new T.InstancedMesh(new T.SphereGeometry(0.2, 14, 12), new T.MeshBasicMaterial({ color: 0xffffff }), pts.length);
+    var wall = new T.Mesh(new T.BoxGeometry(0.06, 3.4, ROWS + 1), new T.MeshBasicMaterial({ color: 0xb79cf0, transparent: true, opacity: 0.3, depthWrite: false }));
+    wall.position.y = 1.7; scene.add(grid, dots, wall);
+    var cG = new T.Color(0x372b78), cL = new T.Color(0xf0994a), cT = new T.Color(), o = new T.Object3D();
+    for (i = 0; i < N; i++) grid.setColorAt(i, cG);
+
+    var HOLD = 3600, DROP = 900, SWEEP = 3800, t0 = null, last = -1, mx = 0, my = 0, tx = 0, ty = 0, visible = true;
+    function back(u) { u = Math.max(0, Math.min(1, u)); var s = 1.6, v = u - 1; return v * v * ((s + 1) * v + s) + 1; }
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      if (t0 === null) t0 = t;
+      var e = (t - t0) % (HOLD + DROP + SWEEP), sweep = 99, drop = 0, n = 0;
+      if (e >= HOLD && e < HOLD + DROP) { drop = (e - HOLD) / DROP; drop = drop * drop * (3 - 2 * drop); }
+      else if (e >= HOLD + DROP) sweep = -16 + ((e - HOLD - DROP) / SWEEP) * 33;
+      for (var i = 0; i < N; i++) {
+        var col = i % COLS, row = Math.floor(i / COLS), x = X(col), r = 1;
+        if (local[i]) r = sweep < 99 ? back((sweep - x) / 2.6) : 1 - drop;
+        var h = local[i] ? 0.16 + (hgt[i] - 0.16) * r * (1 + 0.035 * Math.sin(t * 0.0018 + x * 0.6 + row * 0.4)) : 0.16;
+        o.position.set(x, h / 2, Z(row)); o.scale.set(1, h, 1); o.updateMatrix(); grid.setMatrixAt(i, o.matrix);
+        if (local[i]) { cT.copy(cG).lerp(cL, Math.max(0, Math.min(1, r))); grid.setColorAt(i, cT); }
+      }
+      for (var j = 0; j < pts.length; j++) {
+        var p = pts[j], px = X(p.col), s = sweep < 99 ? Math.max(0, Math.min(1, (sweep - px) / 1.2)) : 1 - drop;
+        if (s > 0.5) n++;
+        o.position.set(px, topAt(p.col, p.row) * (sweep < 99 ? Math.min(1, s + 0.2) : 1 - drop * 0.8) + 0.42 + 0.06 * Math.sin(t * 0.003 + j), Z(p.row));
+        o.scale.set(s, s, s); o.updateMatrix(); dots.setMatrixAt(j, o.matrix);
+      }
+      grid.instanceMatrix.needsUpdate = true; grid.instanceColor.needsUpdate = true; dots.instanceMatrix.needsUpdate = true;
+      wall.visible = sweep < 16; wall.position.x = sweep;
+      if (n !== last) { out.textContent = n; last = n; }
+      mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+      var az = Math.sin(t * 0.00022) * 0.2 + mx * 0.16, R = 23.5;
+      cam.position.set(Math.sin(az) * R + 1.2, 13.5 - my * 1.6, Math.cos(az) * R);
+      cam.lookAt(0.8, 0.4, -0.9);
+      renderer.render(scene, cam);
+    }
+    function size() {
+      var w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh) return;
+      renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(w, hh, false);
+      cam.aspect = w / hh; cam.fov = w / hh < 1.4 ? 38 : 31; cam.updateProjectionMatrix();
+    }
+    size(); window.addEventListener('resize', size);
+    stage.addEventListener('pointermove', function (ev) {
+      var b = stage.getBoundingClientRect(); tx = ((ev.clientX - b.left) / b.width - 0.5) * 2; ty = ((ev.clientY - b.top) / b.height - 0.5) * 2;
+    });
+    stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (en) { visible = en.isIntersecting; }); }, { threshold: 0.05 }).observe(stage);
+    window.__mc3d = true;
+    canvas.style.opacity = 1; svg.style.opacity = 0;
+    requestAnimationFrame(frame);
+  })();
+
+  /* hero, 2D fallback: a sweep reveals the local clusters and their points, and the counter follows */
+  (function () {
+    if (window.__mc3d) return;
+    var rect = document.getElementById('mc-reveal-rect');
+    var sweep = document.getElementById('mc-sweep');
+    var layer = document.getElementById('mc-layer');
+    var out = document.getElementById('mc-n');
+    if (!rect || !sweep || !layer || !out) return;
+    var dots = Array.prototype.slice.call(document.querySelectorAll('#mc-dots circle')).map(function (el) {
+      return { el: el, x: parseFloat(el.getAttribute('cx')) };
+    });
+    var SWEEP = 3800, HOLD = 3400, FADE = 700, W = 560, t0 = null, last = -1;
+    function show(x) {
+      var n = 0;
+      for (var i = 0; i < dots.length; i++) {
+        var on = dots[i].x <= x;
+        dots[i].el.style.opacity = on ? 1 : 0;
+        if (on) n++;
+      }
+      if (n !== last) { out.textContent = n; last = n; }
+    }
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var e = (t - t0) % (HOLD + FADE + SWEEP);
+      if (e < HOLD) {
+        rect.setAttribute('width', W);
+        sweep.setAttribute('opacity', 0);
+        layer.setAttribute('opacity', 1);
+        show(W);
+      } else if (e < HOLD + FADE) {
+        layer.setAttribute('opacity', 1 - (e - HOLD) / FADE);
+      } else {
+        var x = ((e - HOLD - FADE) / SWEEP) * (W + 10);
+        rect.setAttribute('width', Math.min(W, x));
+        sweep.setAttribute('x1', x); sweep.setAttribute('x2', x);
+        sweep.setAttribute('opacity', x < W ? 0.8 : 0);
+        layer.setAttribute('opacity', 1);
+        show(x);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* receptive fields: one query token moves through three 9 x 9 grids in step */
+  (function () {
+    var grids = Array.prototype.slice.call(document.querySelectorAll('svg[data-rf]'));
+    if (!grids.length) return;
+    var C = { dim: '#221c52', causal: '#7d8798', global: '#8f6fe0', l1: '#f0994a', l3: '#f8c9a0', q: '#ffffff' };
+    var path = [[4, 4], [6, 3], [6, 5], [4, 6], [2, 5], [2, 3], [4, 2], [5, 4]];
+    var step = 0;
+    function fill(kind, c, r, qc, qr) {
+      if (c === qc && r === qr) return C.q;
+      if (kind === 'causal') return r * 9 + c < qr * 9 + qc ? C.causal : C.dim;
+      if (kind === 'global') return C.global;
+      var dc = c - qc, dr = r - qr;
+      if (Math.abs(dc) <= 1 && Math.abs(dr) <= 1) return C.l1;
+      if ((dc === -3 || dc === 0 || dc === 3) && (dr === -3 || dr === 0 || dr === 3)) return C.l3;
+      return C.dim;
+    }
+    function draw() {
+      var q = path[step % path.length];
+      grids.forEach(function (svg) {
+        var kind = svg.getAttribute('data-rf');
+        var cells = svg.querySelectorAll('rect');
+        for (var i = 0; i < cells.length; i++) {
+          cells[i].setAttribute('fill', fill(kind, i % 9, Math.floor(i / 9), q[0], q[1]));
+        }
+      });
+    }
+    setInterval(function () { step++; draw(); }, 1300);
+  })();
+
+  /* motivation figure: a five-step loop over its three panels, running while the figure is in view */
+  (function () {
+    var f1 = document.getElementById('fig1'), play = document.getElementById('f1-play');
+    if (!f1 || !play) return;
+    var plate = f1.parentElement, chips = Array.prototype.slice.call(plate.querySelectorAll('.f1-chip[data-f1]'));
+    var steps = [['a1', 2600], ['a2', 2600], ['b1', 3000], ['b2', 3000], ['c1', 4800]];
+    var idx = 0, timer = null, inView = false, playing = true;
+    function show(i) {
+      idx = i % steps.length;
+      f1.setAttribute('data-step', steps[idx][0]);
+      chips.forEach(function (c) { c.setAttribute('aria-current', c.getAttribute('data-f1') === steps[idx][0].charAt(0) ? 'true' : 'false'); });
+    }
+    function tick() { clearTimeout(timer); if (inView && playing) timer = setTimeout(function () { show(idx + 1); tick(); }, steps[idx][1]); }
+    function stop() { clearTimeout(timer); f1.removeAttribute('data-step'); chips.forEach(function (c) { c.setAttribute('aria-current', 'false'); }); }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var k = c.getAttribute('data-f1');
+        for (var i = 0; i < steps.length; i++) if (steps[i][0].charAt(0) === k) { show(i); break; }
+        tick();
+      });
+    });
+    play.addEventListener('click', function () {
+      playing = !playing; play.textContent = playing ? 'Pause' : 'Play'; play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      if (playing) { show(idx); tick(); } else stop();
+    });
+    plate.classList.add('live');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) { inView = en.isIntersecting; if (inView && playing) { show(idx); tick(); } else if (!inView) stop(); });
+      }, { threshold: 0.3 }).observe(f1);
+    } else { inView = true; show(0); tick(); }
+  })();
+
+  /* efficiency chart: draw the lines in when the chart first scrolls into view */
+  (function () {
+    var svg = document.getElementById('ch-svg');
+    var anim = document.getElementById('ch-anim');
+    if (!svg || !anim || !anim.beginElement || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { try { anim.beginElement(); } catch (err) {} io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(svg);
+  })();
+})();
+</script>
+</body>
+</html>
